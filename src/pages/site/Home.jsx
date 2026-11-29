@@ -89,6 +89,30 @@ function Price() {
   )
 }
 
+/* Where the letters are actually read and written: the real app screens, in hands, in ordinary places (made-up scenes). */
+const IN_HAND = [
+  { img: 'in-hand-box', title: 'On the train home', line: 'Their letter box, a new letter waiting on the day it was meant for.', alt: 'A hand holding a phone on a night train, showing a letter box with letters by day.' },
+  { img: 'in-hand-sleep', title: 'At 3 a.m.', line: 'The one you wrote for the night they can’t sleep, open in the dark.', alt: 'Two hands holding a phone in bed at night, showing an open letter titled Open when you can’t sleep.' },
+  { img: 'in-hand-write', title: 'At your kitchen table', line: 'Where you write them, weeks before. Every word is yours.', alt: 'A phone on a wooden kitchen table beside coffee and an envelope, showing the letter writing screen.' },
+]
+
+function InHand() {
+  return (
+    <section className="home-hand" aria-labelledby="hand-title">
+      <h2 id="hand-title" className="ws-h2" data-rise>Opened on the right day,<br />wherever they are.</h2>
+      <ul className="home-hand-list">
+        {IN_HAND.map((h) => (
+          <li key={h.img} data-rise>
+            <img src={`/site/photos/${h.img}.webp`} alt={h.alt} width="1120" height="1400" loading="lazy" />
+            <p className="home-hand-title">{h.title}</p>
+            <p className="home-hand-line">{h.line}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 export default function Home() {
   useEffect(() => { document.title = 'While You’re Away — goodbyes can be prepared' }, [])
   return (
@@ -96,12 +120,13 @@ export default function Home() {
       <Opening />
       <Now />
       <Flow />
+      <InHand />
       <Words />
       <Kinds />
       <Timeline />
       <Price />
       <Faq />
-      <section className="home-close" aria-labelledby="close-title" data-rise><h2 id="close-title">You don’t have to<br />find all the words tonight.</h2><p>You only have to start before the day comes.</p><Link to="/interview" className="ws-btn" data-track="cta_start" data-track-where="home_close">Start your letter box <span aria-hidden="true">↗</span></Link><p className="ws-small">Free to start. {PRICE} when you hand it over.</p></section>
+      <section className="home-close home-close--photo" aria-labelledby="close-title" data-rise><h2 id="close-title">You don’t have to<br />find all the words tonight.</h2><p>You only have to start before the day comes.</p><Link to="/interview" className="ws-btn" data-track="cta_start" data-track-where="home_close">Start your letter box <span aria-hidden="true">↗</span></Link><p className="ws-small">Free to start. {PRICE} when you hand it over.</p></section>
       <StartBar />
     </SiteLayout>
   )

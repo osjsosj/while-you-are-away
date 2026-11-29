@@ -1,7 +1,7 @@
 // The demo story the site's product fragments show (Sam writing to Emma). Illustrative.
 import { STYLES } from '../../utils/decor'
 
-export const PHOTO = '/site/lakefront-trail.jpg'
+export const PHOTO = '/site/photos/photo-lakefront.webp'
 export const PAPER_STYLES = Object.entries(STYLES).map(([id, s]) => ({ id, name: s.name }))
 
 export function decorFor(style = 'night', dressed = true) {

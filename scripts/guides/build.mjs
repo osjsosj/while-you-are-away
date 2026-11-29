@@ -12,9 +12,18 @@ const SITE = 'https://getwhileyouareaway.com'
 const OUT = path.resolve('public/guides')
 const today = new Date().toISOString().slice(0, 10)
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+// each guide's header photo (made-up still lifes, scripts/paper-kit/chatgpt-prompts-photos.md), also its link preview
+const PHOTO = {
+  'open-when-letter-ideas': ['guide-open-when', 'A small stack of envelopes tied with string, a pressed flower and a wax seal on a wooden table by a lamp.'],
+  'how-to-write-open-when-letters': ['guide-how-to', 'Hands writing a letter with a pen at a desk by a window at dusk, envelopes and stamps beside it.'],
+  'letters-before-deployment': ['guide-deployment', 'An olive duffel bag and boots by a front door at dawn, letters tucked in the side pocket.'],
+  'letters-for-college-freshman': ['guide-college', 'A moving box with a lamp and a bundle of letters in a car trunk outside a brick dorm on move-in day.'],
+  'long-distance-relationship-letters': ['guide-long-distance', 'A phone propped on a windowsill at night beside two mugs, city lights outside.'],
+  'goodbye-letter-before-study-abroad': ['guide-study-abroad', 'A passport, a notebook and a folded letter on a sweater in an open suitcase by a window.'],
+}
 const start = (slug) => `/interview?utm_source=guide&amp;utm_medium=${slug}`
 
-const head = ({ title, description, url, schema }) => `<!doctype html>
+const head = ({ title, description, url, schema, image = `${SITE}/og.jpg` }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -27,7 +36,7 @@ const head = ({ title, description, url, schema }) => `<!doctype html>
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:site_name" content="While You’re Away" />
-<meta property="og:image" content="${SITE}/og.jpg" />
+<meta property="og:image" content="${image}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#060B1A" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -71,6 +80,7 @@ function page(g) {
 <p class="g-kicker"><a href="/guides/">Letter ideas</a></p>
 <h1>${esc(g.h1)}</h1>
 <p class="g-lede">${esc(g.lede)}</p>
+${PHOTO[g.slug] ? `<figure class="g-photo"><img src="/site/photos/${PHOTO[g.slug][0]}.webp" alt="${esc(PHOTO[g.slug][1])}" width="1400" height="933" /></figure>` : ''}
 `
   if (g.steps) {
     body += `<ol class="g-steps">${g.steps.map(([h, t]) => `<li><h2>${esc(h)}</h2><p>${esc(t)}</p></li>`).join('')}</ol>\n`
@@ -86,7 +96,7 @@ function page(g) {
     body += `<section class="g-sec"><h2>A few things that help</h2><dl class="g-tips">${g.tips.map(([h, t]) => `<div><dt>${esc(h)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl></section>\n`
   }
   body += cta(g.slug) + '\n' + related(g.slug) + '\n</main>\n'
-  return head({ title: g.title, description: g.description, url, schema }) + body + foot(g.slug)
+  return head({ title: g.title, description: g.description, url, schema, image: PHOTO[g.slug] ? `${SITE}/site/photos/${PHOTO[g.slug][0]}.jpg` : undefined }) + body + foot(g.slug)
 }
 
 function index() {

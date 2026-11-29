@@ -239,3 +239,17 @@
   .hero-says { bottom: calc(100% + 30px); left: 136px; width: calc(100% - 140px); }
   @keyframes heroFly { from { opacity: 0; transform: translate(300px, -70px) scale(0.86); } 12% { opacity: 1; } }
 }
+
+/* real screens in real hands */
+.home-hand { padding-block: clamp(72px, 10vw, 140px) 24px; }
+.home-hand-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); margin: 40px 0 0; padding: 0; list-style: none; }
+.home-hand-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+.home-hand-title { margin-top: 16px; font-weight: 600; font-size: 19px; color: var(--moon); }
+.home-hand-line { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--mist-soft); max-width: 26em; }
+@media (max-width: 760px) {
+  .home-hand-list { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+/* the close, under a porch light */
+.home-close--photo { position: relative; isolation: isolate; padding-block: clamp(96px, 16vw, 200px); overflow: hidden; border-radius: 24px; margin-bottom: 40px; }
+.home-close--photo::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url(/site/photos/photo-porch.webp) center 60% / cover no-repeat; }
+.home-close--photo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(6, 11, 26, .78), rgba(6, 11, 26, .45) 80%); }
