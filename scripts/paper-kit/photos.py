@@ -18,7 +18,7 @@ SITE = os.path.join('public', 'site', 'photos')
 os.makedirs(ATLAS, exist_ok=True)
 os.makedirs(SITE, exist_ok=True)
 BONDS = ('partner', 'family', 'friend')
-WIDTH = {'light': 900, 'window': 720, 'reunion': 1100, 'liner': 1000, 'postcard': 1100, 'card': 900, 'hero': 1600}
+WIDTH = {'light': 900, 'window': 720, 'stay': 720, 'reunion': 1100, 'liner': 1000, 'postcard': 1100, 'card': 900, 'hero': 1600}
 
 
 def is_atlas(kid):

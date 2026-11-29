@@ -141,3 +141,10 @@ The top of the recipient's app, chosen by who they are to each other and why the
 | card-newyear.png | Sparklers and a city skyline at midnight seen from a window, confetti on the sill. |
 | card-graduation.png | A graduation cap and a rolled diploma on a folding chair on a sunny lawn. |
 | card-anniversary.png | Two glasses and a small candle on a restaurant table by a window at night. |
+
+---
+
+## Remakes (after review on 2026-11-28)
+| File | Why | Prompt (+ LOOK) |
+|---|---|---|
+| hero-friend-study.png | The first version showed the Eiffel Tower. A famous landmark tells the recipient they're in Paris, which is wrong for anyone studying anywhere else. | A rooftop at night with two folding chairs facing an anonymous European old-town skyline of tiled roofs, chimneys and one small church dome, no famous landmarks, a bottle of soda and two paper cups between the chairs. |

@@ -19,6 +19,8 @@ for (const w of [375, 320]) {
   await p.goto('http://localhost:5173/b/demo', { waitUntil: 'networkidle0' })
   await wait(800)
   await p.screenshot({ path: `${OUT}/box-${w}-path.jpg`, type: 'jpeg', quality: 72 })
+  await p.evaluate(() => window.scrollTo(0, 0)); await wait(400)
+  await p.screenshot({ path: `${OUT}/box-${w}-top.jpg`, type: 'jpeg', quality: 72 })
   // open one letter (by default "Open when you can't sleep")
   await p.evaluate((src) => [...document.querySelectorAll('button, a')].find((x) => new RegExp(src, 'i').test(x.innerText))?.click(), PICK.source)
   await wait(900)

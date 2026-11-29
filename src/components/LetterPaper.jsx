@@ -81,7 +81,7 @@ export default function LetterPaper({
       </div>
       )}
 
-      {f && <ErrorBoundary name="letter head" fallback={null} resetKey={`${title}|${f.form}`}><FormHead form={f} meta={meta} photoUrl={f.form === 'postcard' ? photoUrl : null} signature={signature} /></ErrorBoundary>}
+      {f && <ErrorBoundary name="letter head" fallback={null} resetKey={`${title}|${f.form}`}><FormHead form={f} meta={meta} photoUrl={f.form === 'postcard' ? photoUrl : null} hasOwnPhoto={!!photoUrl} signature={signature} /></ErrorBoundary>}
       {isTicket && d.ticket && f?.form !== 'ticket' && <TicketBanner ticket={d.ticket} />}
 
       <h2 className={f?.form === 'envelope' ? 'lp-title lpf-sr' : 'lp-title'} id={titleId}>{title}</h2>

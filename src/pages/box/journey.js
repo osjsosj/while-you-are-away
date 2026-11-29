@@ -5,6 +5,9 @@
 import { daysBetween, formatLong } from '../../utils/diary.js'
 import { moonOn } from '../../utils/sky.js'
 
+// who left decides the words (docs/paper-atlas.md): "before Jordan left", "before you left", "before you two parted"
+const secretWhen = (box) => ({ sender: `before ${box.fromName || 'they'} left`, recipient: 'before you left', both: 'before you both left' })[box.profile?.leaver] || 'before you parted'
+
 const byDate = (a, b) => (a.date || '9999').localeCompare(b.date || '9999')
 
 /** How long before the parting a diary entry was written, in words: "9 days before", "The last day". */
@@ -45,7 +48,7 @@ export function buildPath(items, box) {
   const last = items.filter((i) => i.section === 'last').map((i) => ({ item: i, kind: 'last', date: i.opensOn, badge: 'Reunion', caption: i.opensOn ? formatLong(i.opensOn) : '' }))
 
   const units = [
-    { id: 'before', title: 'The days before', sub: `Written in secret before ${box.fromName || 'they'} left`, nodes: before },
+    { id: 'before', title: 'The days before', sub: `Written in secret ${secretWhen(box)}`, nodes: before },
     { id: 'tonight', title: 'The night we part', sub: 'One letter for tonight', nodes: tonight },
     { id: 'apart', title: 'While we’re apart', sub: 'One more is always on its way', nodes: apart },
     { id: 'last', title: 'The day we meet again', sub: 'Sealed until the very end', nodes: last },

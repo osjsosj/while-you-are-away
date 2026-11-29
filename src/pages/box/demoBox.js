@@ -5,6 +5,7 @@
  * Every name and letter here is illustrative.
  */
 import { localISODate, formatLong } from '../../utils/diary.js'
+import { seasonOf } from '../../utils/design/paperAtlas'
 
 function addDays(iso, n) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -76,6 +77,8 @@ export function demoBox(token = 'demo') {
       toName: 'Sam',
       partDate: part,
       returnDate: ret,
+      // the pair's keys (docs/paper-atlas.md): Sam is the one leaving, to study abroad
+      profile: { leaver: 'recipient', bond: 'partner', away: 'study', travel: 'plane', season: seasonOf(part), hour: 'night', span: 'season' },
       theme: null,
       accent: null,
       pet: null,

@@ -8,14 +8,16 @@ import { Seal } from './StoryArt'
  * of their numbers, a seal. Empty facts leave their slot out.
  */
 
-export default function FormHead({ form, meta, photoUrl = null, signature = null }) {
+export default function FormHead({ form, meta, photoUrl = null, hasOwnPhoto = false, signature = null }) {
   const h = form.head || {}
+  // a printed atlas photo only fills an empty place: a photo the sender added always wins (docs/paper-atlas.md)
+  const print = hasOwnPhoto ? null : form.photo
   switch (form.form) {
     case 'sealed':
       return (
         <div className="lpf-sealed">
           {h.seal && <Seal seal={h.seal} size={92} />}
-          {form.photo && <figure className="lpf-print lpf-print--reunion"><img src={form.photo} alt="" loading="lazy" /></figure>}
+          {print && <figure className="lpf-print lpf-print--reunion"><img src={print} alt="" loading="lazy" /></figure>}
           {h.until && <p className="lpf-sealed-until">Sealed until {h.until}{h.apart && <span>{h.apart}</span>}</p>}
           {h.to && <p className="lpf-sealed-to">For {h.to}</p>}
         </div>
@@ -43,7 +45,7 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
           <div className="lpf-ticket-stub" aria-hidden="true"><span>{h.returns ? 'Return' : 'One way'}</span></div>
         </div>
         {/* the view from the seat they'll be in tonight, a printed photo tucked under the ticket */}
-        {form.photo && <figure className="lpf-print lpf-print--window" aria-hidden="true"><img src={form.photo} alt="" loading="lazy" /></figure>}
+        {print && <figure className="lpf-print lpf-print--window" aria-hidden="true"><img src={print} alt="" loading="lazy" /></figure>}
         </>
       )
     case 'envelope':
@@ -60,7 +62,7 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
     case 'card':
       return (
         <div className="lpf-card">
-          {form.photo && <figure className="lpf-print lpf-print--card" aria-hidden="true"><img src={form.photo} alt="" loading="lazy" /></figure>}
+          {print && <figure className="lpf-print lpf-print--card" aria-hidden="true"><img src={print} alt="" loading="lazy" /></figure>}
           {h.day && <p className="lpf-card-day">{h.day}</p>}
         </div>
       )
