@@ -7,7 +7,7 @@ src/utils/atlasFiles.js, which is all the picker ever chooses from:
   light-*    the season's light: turned into a grey shadow layer (white paper = no change when multiplied)
   window-*, reunion-*, liner-*, postcard-*, card-*, hero-<partner|family|friend>-*   printed photos
 Site photos (chatgpt-prompts-photos.md) go to public/site/photos/<id>.webp:
-  hero-goodbye-*, photo-*, guide-*, still-*; hand-phone-* are kept as PNG for putting real screens in.
+  hero-goodbye-*, photo-*, guide-*, still-*. hand-phone-* stay in the inbox for phone-in-hand.py.
 """
 import os, sys, json
 from PIL import Image, ImageFilter, ImageOps, ImageStat
@@ -64,9 +64,7 @@ for f in sorted(os.listdir(RAW)):
     elif kid.startswith(('hero-goodbye', 'photo-', 'guide-', 'still-')):
         size, b = save_webp(im.convert('RGB'), os.path.join(SITE, f'{kid}.webp'), 2000 if kid.startswith('hero-') else 1400, 82)
         report[kid] = ('site', size, b)
-    elif kid.startswith('hand-phone-'):
-        im.save(os.path.join(SITE, f'{kid}.png'))
-        report[kid] = ('site', im.size, os.path.getsize(os.path.join(SITE, f'{kid}.png')))
+    # hand-phone-* stay in the inbox: scripts/paper-kit/phone-in-hand.py puts the real screen in and writes in-hand-*.webp
 
 # the list the letters choose from: everything in public/paper/atlas, old and new
 have = sorted(os.path.splitext(f)[0] for f in os.listdir(ATLAS) if f.endswith('.webp'))
