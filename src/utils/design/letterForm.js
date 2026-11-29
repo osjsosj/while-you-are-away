@@ -6,6 +6,7 @@
  */
 import { hash } from './storyDesign.js'
 import { TICKETS } from '../decor.js'
+import { atlasFor, lightFor } from './paperAtlas.js'
 
 const TICKET_NAMES = { plane: 'Boarding pass', train: 'Rail ticket', bus: 'Bus ticket' }
 /** The way they travel, from the box's ticket (picked from their story) or a goodbye pinned to the letter. */
@@ -76,7 +77,13 @@ export { FORMS }
  * box:  { fromName, toName, partDate, returnDate, transport ('plane'|'train'|'bus'), nickname, seal: { text, initials, color }, stamps: [{ memory, sticker }], months: [{ month, count }] }
  * → { form, head, pins (the ones the head did not use), side, why: [{ info, design }] }
  */
+/** The form a letter takes (see composeForm), with its printed atlas photo and the season's light (docs/paper-atlas.md). */
 export function letterForm(item = {}, box = {}) {
+  const f = composeForm(item, box)
+  return { ...f, photo: atlasFor(f.form, f.head, item, box), light: lightFor(box) }
+}
+
+function composeForm(item = {}, box = {}) {
   const pins = Array.isArray(item.pins) ? item.pins : []
   const to = box.nickname || box.toName || ''
   const seed = hash(`${box.fromName}|${box.toName}|${item.id}`)

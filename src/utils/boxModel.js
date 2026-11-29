@@ -10,6 +10,7 @@ import { cleanSignature } from './sky.js'
 import { normalizeDecor, activeDecor, stickersFor } from './decor.js'
 import { cleanPins } from './story.js'
 import { boxLook } from './design/boxLook.js'
+import { paperProfile } from './design/paperAtlas.js'
 
 export function addDays(iso, n) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -108,6 +109,8 @@ export function recipientView(draft, today) {
       // colors, stamps and the months pattern from their story; only from what the sender put on letters
       look: boxLook(draft, written, (it) => !it.opensOn || it.opensOn <= today),
       sealVoice: typeof draft.sealVoice === 'string' && /^(media:|data:)/.test(draft.sealVoice) && !(draft.decor && draft.decor.off && draft.decor.off.sealVoice) ? draft.sealVoice : null,
+      // the pair's keys for the paper atlas: who they are to each other, why apart, how they travel, the season (docs/paper-atlas.md)
+      profile: paperProfile(draft),
       timeline: (phase2.timeline || []).filter((t) => t && t.label).map((t) => ({ date: t.date || '', label: t.label, emoji: t.emoji || '' })),
     },
     items: visible,

@@ -15,6 +15,7 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
       return (
         <div className="lpf-sealed">
           {h.seal && <Seal seal={h.seal} size={92} />}
+          {form.photo && <figure className="lpf-print lpf-print--reunion"><img src={form.photo} alt="" loading="lazy" /></figure>}
           {h.until && <p className="lpf-sealed-until">Sealed until {h.until}{h.apart && <span>{h.apart}</span>}</p>}
           {h.to && <p className="lpf-sealed-to">For {h.to}</p>}
         </div>
@@ -28,6 +29,7 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
       )
     case 'ticket':
       return (
+        <>
         <div className={`lpf-ticket${h.kind ? ` lpf-ticket--${h.kind}` : ''}${h.wide ? ' lpf-ticket--wide' : ''}`} role="group" aria-label={h.name} style={h.color ? { '--lpf-tk': h.color } : undefined}>
           <p className="lpf-ticket-name">{h.name}</p>
           <dl className="lpf-ticket-main">
@@ -39,21 +41,25 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
           </dl>
           <div className="lpf-ticket-stub" aria-hidden="true"><span>{h.returns ? 'Return' : 'One way'}</span></div>
         </div>
+        {/* the view from the seat they'll be in tonight, a printed photo tucked under the ticket */}
+        {form.photo && <figure className="lpf-print lpf-print--window" aria-hidden="true"><img src={form.photo} alt="" loading="lazy" /></figure>}
+        </>
       )
     case 'envelope':
       return (
-        <div className="lpf-envelope">
+        <div className={form.photo ? 'lpf-envelope lpf-envelope--lined' : 'lpf-envelope'}>
           <div className="lpf-envelope-front">
             <p className="lpf-envelope-reason"><span>Open when</span> {h.reason}</p>
             {(h.to || h.from) && <p className="lpf-envelope-addr">{h.to && <span>For {h.to}</span>}{h.from && <span className="lpf-from">from {signature?.d ? <Signed signature={signature} name={h.from} /> : h.from}</span>}</p>}
           </div>
-          <div className="lpf-envelope-flap" aria-hidden="true" />
+          <div className="lpf-envelope-flap" aria-hidden="true" style={form.photo ? { '--liner': `url(${form.photo})` } : undefined} />
           {h.seal && <span className="lpf-envelope-seal" aria-hidden="true"><Seal seal={h.seal} size={46} /></span>}
         </div>
       )
     case 'card':
       return (
         <div className="lpf-card">
+          {form.photo && <figure className="lpf-print lpf-print--card" aria-hidden="true"><img src={form.photo} alt="" loading="lazy" /></figure>}
           {h.day && <p className="lpf-card-day">{h.day}</p>}
         </div>
       )
@@ -67,8 +73,9 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
     case 'postcard':
       return (
         <div className={`lpf-postcard lpf-postcard--${form.side}`}>
-          <div className={`lpf-postcard-pic${photoUrl ? ' has-photo' : ''}`}>
+          <div className={`lpf-postcard-pic${photoUrl || form.photo ? ' has-photo' : ''}`}>
             {photoUrl && <img className="lpf-postcard-photo" src={photoUrl} alt="" loading="lazy" />}
+            {!photoUrl && form.photo && <img className="lpf-postcard-photo lpf-postcard-photo--printed" src={form.photo} alt="" loading="lazy" />}
             <p className="lpf-postcard-title">{h.title}</p>
             {(h.place || h.date) && <p className="lpf-postcard-where">{[h.place, h.date].filter(Boolean).join(', ')}</p>}
           </div>

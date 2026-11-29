@@ -33,11 +33,16 @@ const STAMPS = [
   ['moon', /moon|night-with-stars|star$|glowing-star|shooting-star|milky-way/],
 ]
 
+/** The theme a sticker belongs to (plane, coffee, snow…), or null. Shared by stamps and the photo atlas. */
+export function kitTheme(stickerId) {
+  if (typeof stickerId !== 'string' || !stickerId) return null
+  return STAMPS.find(([, re]) => re.test(stickerId))?.[0] || null
+}
+
 /** The engraved stamp for a sticker, or null when the kit has none for it. */
 export function kitStamp(stickerId) {
-  if (typeof stickerId !== 'string' || !stickerId) return null
-  const hit = STAMPS.find(([, re]) => re.test(stickerId))
-  return hit ? `/paper/stamp-${hit[0]}.webp` : null
+  const theme = kitTheme(stickerId)
+  return theme ? `/paper/stamp-${theme}.webp` : null
 }
 
 const pick = (list, seed = '') => {

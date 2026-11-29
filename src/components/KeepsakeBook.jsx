@@ -60,7 +60,7 @@ export default function KeepsakeBook({ box, items, replies = [], onClose }) {
       </section>
 
       {pages.map((it) => {
-        const form = letterForm(it, { fromName: from, toName: box.toName, partDate: box.partDate, returnDate: box.returnDate, transport: box.decor?.ticket?.kind, nickname: box.look?.seal?.text, seal: box.look?.seal, stamps: box.look?.stamps, months: box.look?.pattern?.months })
+        const form = letterForm(it, { fromName: from, toName: box.toName, partDate: box.partDate, returnDate: box.returnDate, profile: box.profile, transport: box.decor?.ticket?.kind, nickname: box.look?.seal?.text, seal: box.look?.seal, stamps: box.look?.stamps, months: box.look?.pattern?.months })
         const meta = it.section === 'before' ? `${it.stamp || ''} · ${it.date || ''}` : it.opensOn ? formatLong(it.opensOn) : SECTION_INFO[it.section]?.title || ''
         const back = byItem[it.id] || []
         return (

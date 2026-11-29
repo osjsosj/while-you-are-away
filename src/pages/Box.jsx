@@ -177,6 +177,7 @@ export default function Box() {
           look={box.look || null}
           partDate={box.partDate}
           returnDate={box.returnDate}
+          profile={box.profile || null}
           firsts={firstsOf(items)}
           showPostmark={current.id === postmarkLetterId(items)}
           onClose={() => setOpenId(null)}
@@ -262,7 +263,7 @@ export function LetterSheet({ art = 'flat', ...props }) {
   )
 }
 
-function LetterSheetBody({ item, replies, toName, fromName, signature = null, decor = null, paper = null, look = null, partDate = null, returnDate = null, firsts = {}, showPostmark = false, onClose, onReply, preview = false }) {
+function LetterSheetBody({ item, replies, toName, fromName, profile = null, signature = null, decor = null, paper = null, look = null, partDate = null, returnDate = null, firsts = {}, showPostmark = false, onClose, onReply, preview = false }) {
   const [text, setText] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -297,7 +298,7 @@ function LetterSheetBody({ item, replies, toName, fromName, signature = null, de
   }
 
   const style = decor?.style || 'night'
-  const form = letterForm(item, { fromName, toName, partDate, returnDate, transport: decor?.ticket?.kind, nickname: look?.seal?.text, seal: look?.seal, stamps: look?.stamps, months: look?.pattern?.months })
+  const form = letterForm(item, { fromName, toName, partDate, returnDate, profile, transport: decor?.ticket?.kind, nickname: look?.seal?.text, seal: look?.seal, stamps: look?.stamps, months: look?.pattern?.months })
   const notes = marginNotes(item, look?.facts || null, form, firsts)
   const meta = item.section === 'before' ? `${item.stamp} · ${item.date}` : item.opensOn ? formatLong(item.opensOn) : SECTION_TITLES[item.section] || ''
 

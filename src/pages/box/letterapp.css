@@ -470,3 +470,7 @@
 .la-hero-cap { margin: 14px 0 0; text-align: center; font-size: 13px; color: var(--mist-muted); }
 .la .dl-stamp { transform: rotate(var(--tilt)); filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22)); }
 .la .dl-seal { flex: none; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25)); }
+/* the first picture of their box (paper atlas) */
+.la-photo { position: relative; margin: 0 0 18px; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: rgba(255, 255, 255, .04); }
+.la-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.la-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(5, 10, 25, .55)); pointer-events: none; }

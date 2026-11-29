@@ -1,4 +1,5 @@
 import { StickerArtContext } from '../../utils/stickerArt'
+import { heroFor } from '../../utils/design/paperAtlas'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { daysBetween, formatLong } from '../../utils/diary'
 import { moonOn } from '../../utils/sky'
@@ -162,6 +163,8 @@ function LettersView({ box, items, units, openSet, current, onOpen, today, look 
   let index = 0
   return (
     <>
+      {/* the first picture of their box, chosen for who they are to each other and why they're apart (docs/paper-atlas.md) */}
+      {heroFor(box.profile) && <figure className="la-photo" aria-hidden="true"><img src={heroFor(box.profile)} alt="" /></figure>}
       {look?.hero}
       <h1 className="la-h1">{box.appName}</h1>
       {box.welcome && <p className="la-lede">{box.welcome}</p>}
@@ -502,7 +505,7 @@ function LockGlyph({ big, kind }) {
 const PAPER_NAMES = { postcard: 'a postcard', saying: 'a note', tally: 'a receipt of your numbers', leaf: 'a page of your calendar', ticket: 'a ticket', card: 'a card', sealed: 'a sealed letter', diary: 'a diary page', envelope: 'an envelope', folded: 'a folded note' }
 function paperOf(item, box) {
   if (!item.open || item.empty) return null
-  const f = letterForm(item, { fromName: box.fromName, toName: box.toName, partDate: box.partDate, returnDate: box.returnDate, transport: box.decor?.ticket?.kind, nickname: box.look?.seal?.text, seal: box.look?.seal, stamps: box.look?.stamps, months: box.look?.pattern?.months })
+  const f = letterForm(item, { fromName: box.fromName, toName: box.toName, partDate: box.partDate, returnDate: box.returnDate, profile: box.profile, transport: box.decor?.ticket?.kind, nickname: box.look?.seal?.text, seal: box.look?.seal, stamps: box.look?.stamps, months: box.look?.pattern?.months })
   return PAPER_NAMES[f.form] ? f.form : null
 }
 function PaperGlyph({ form }) {

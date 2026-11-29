@@ -59,6 +59,7 @@ export default function LetterPaper({
 
   return (
     <div className={`lp lp--${d.style} lp--${layout}${paper ? ` lp--story lp--lines-${paper.lines}` : ''}${f ? ` lp--form lp--form-${f.form}` : ''}`} style={{ '--lp-size': `${size}px`, ...paperVars(paper) }}>
+      {form?.light && <span className="lp-light" aria-hidden="true" style={{ backgroundImage: `url(${form.light})` }} />}
       {celebrate && (
         <div className="lp-pop" aria-hidden="true">
           {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--a': `${(i * 360) / 18}deg`, '--d': `${70 + (i % 4) * 26}px`, '--c': ['#F0B341', '#E07A7A', '#7FC4D9', '#9FCB9A', '#B9A4E8'][i % 5] }} />)}
