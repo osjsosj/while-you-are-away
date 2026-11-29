@@ -45,12 +45,12 @@ export default function About() {
           <figcaption>A sister writes to her brother far from home. North Carolina, December 1864.</figcaption>
         </figure>
         <figure className="ab-then-platform" data-rise>
-          <img src="/site/platform-dusk.jpg" alt="A train platform at dusk with people waiting under the lights" width="1600" height="1060" loading="lazy" />
-          <figcaption>A platform at dusk, Toyama.</figcaption>
+          <img src="/site/photos/photo-platform.webp" alt="A traveler with a bag waiting under a lamp on a small-town train platform at dusk" width="1400" height="933" loading="lazy" />
+          <figcaption>Waiting for the train.</figcaption>
         </figure>
         <figure className="ab-then-sky" data-rise>
-          <img src="/site/sunset-stars.jpg" alt="The first stars over a quiet sea just after sunset" width="1400" height="1977" loading="lazy" />
-          <figcaption>The first stars over the sea, Stångehuvud.</figcaption>
+          <img src="/site/photos/photo-gate.webp" alt="A carry-on bag and a folded letter on an empty seat at an airport gate at night" width="1400" height="933" loading="lazy" style={{ objectPosition: '26% center' }} />
+          <figcaption>A letter left on the seat at the gate.</figcaption>
         </figure>
       </section>
 

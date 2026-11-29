@@ -89,6 +89,10 @@ function Row({ items, reverse }) {
 export function Opening() {
   return (
     <section className="sc-hero" aria-labelledby="open-title">
+      {/* the goodbye itself: a departures curb at blue hour (made-up scene, no faces) */}
+      <picture className="sc-hero-photo" aria-hidden="true">
+        <img src="/site/photos/hero-goodbye-wide.webp" alt="" width="1664" height="936" fetchPriority="high" />
+      </picture>
       <h1 id="open-title" className="sc-open-title">Goodbyes can be prepared.</h1>
       <p className="sc-open-lede">Before you part, write the letters they’ll open while you’re away: one tonight, one every week, one for the day you meet again.</p>
       <div className="sc-open-actions">
@@ -202,8 +206,8 @@ export function Flow() {
 }
 
 const WORDS = [
-  { word: 'Services', to: '/services', label: 'What’s in a letter box', line: 'Seven kinds of letter, paper made from your story, and what $9.99 covers.', img: '/site/lakefront-trail.jpg', alt: 'A bike path along a lake beach, with the city behind it.' },
-  { word: 'About', to: '/about', label: 'Why this exists', line: 'The letters Jin wrote through his own goodbyes, and why the words stay yours.', img: '/site/platform-dusk.jpg', alt: 'A train platform at dusk.' },
+  { word: 'Services', to: '/services', label: 'What’s in a letter box', line: 'Seven kinds of letter, paper made from your story, and what $9.99 covers.', img: '/site/photos/photo-kitchen.webp', alt: 'Letters and a mug of tea on a kitchen table under a lamp at night.' },
+  { word: 'About', to: '/about', label: 'Why this exists', line: 'The letters Jin wrote through his own goodbyes, and why the words stay yours.', img: '/site/photos/photo-platform.webp', alt: 'A traveler with a bag waiting on a small-town train platform at dusk.' },
   { word: 'Contact', to: '/contact', label: 'Ask us anything', line: 'A question before you start, or help after. A person reads every message.', img: '/site/letter-1864.jpg', alt: 'An old handwritten letter.' },
 ]
 

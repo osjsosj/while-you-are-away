@@ -34,7 +34,7 @@ export default function Contact() {
           <a className="ct-mail" href={`mailto:${CONTACT}`}>{CONTACT}</a>
           <p className="ws-small">California, United States</p>
           <figure className="ct-sky">
-            <img src="/site/sunset-stars.jpg" alt="The first stars over a quiet sea just after sunset" width="1400" height="1977" loading="lazy" />
+            <img src="/site/photos/photo-kitchen.webp" alt="Letters, a pencil and a mug of tea on a kitchen table under one warm lamp at night" width="1400" height="933" loading="lazy" />
           </figure>
         </div>
 
