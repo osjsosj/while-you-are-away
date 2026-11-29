@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getDraft, saveDraft, hydrateFromDB } from '../utils/storage'
 import { supabase, getUser, authHeader } from '../utils/supabase'
-import { localISODate, promptFor, stampFor, daysBetween, formatLong, UNLOCK_OPTIONS, normalizeUnlock } from '../utils/diary'
+import { localISODate, promptFor, stampFor, leaverOf, daysBetween, formatLong, UNLOCK_OPTIONS, normalizeUnlock } from '../utils/diary'
 import MomentMedia, { MomentMediaView } from '../components/MomentMedia'
 import './diary.css'
 import { timedFetch } from '../utils/net'
@@ -149,7 +149,7 @@ export default function Diary() {
               <div className="wd-paper">
                 <p id="wd-today-label" className="wd-stamp">
                   <span className="wd-dot" aria-hidden="true" />
-                  Today · {stampFor(today, partDate, 'you')}
+                  Today · {stampFor(today, partDate, 'you', leaverOf(getDraft().phase1))}
                 </p>
                 <p className="wd-prompt">{prompt}</p>
                 <button type="button" className="wd-text-btn" onClick={() => setOffset((o) => o + 1)}>
@@ -207,7 +207,7 @@ export default function Diary() {
                     <p className="wd-stamp wd-stamp--small">
                       <span className="wd-dot" aria-hidden="true" />
                       <span>
-                        {stampFor(e.writtenOn, partDate, 'you')}
+                        {stampFor(e.writtenOn, partDate, 'you', leaverOf(getDraft().phase1))}
                         <span className="wd-date"> · {formatLong(e.writtenOn)}{e.writtenTime ? `, ${e.writtenTime}` : ''}</span>
                       </span>
                     </p>

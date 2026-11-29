@@ -7,6 +7,7 @@
 import { hash } from './storyDesign.js'
 import { TICKETS } from '../decor.js'
 import { atlasFor, lightFor } from './paperAtlas.js'
+import { leaveWords } from '../diary.js'
 
 const TICKET_NAMES = { plane: 'Boarding pass', train: 'Rail ticket', bus: 'Bus ticket' }
 /** The way they travel, from the box's ticket (picked from their story) or a goodbye pinned to the letter. */
@@ -99,7 +100,8 @@ function composeForm(item = {}, box = {}) {
       return done('sealed', { ...(box.seal ? { seal: box.seal } : {}), to, until: longDate(box.returnDate || item.opensOn), apart: isDate(box.partDate) && isDate(box.returnDate) && daysBetween(box.partDate, box.returnDate) > 0 ? `after ${daysBetween(box.partDate, box.returnDate)} days apart` : '' }, [], { info: 'The letter for the day you meet again', design: 'a sealed letter under your seal' })
     case 'before': {
       const n = isDate(item.writtenOn) && isDate(box.partDate) ? daysBetween(item.writtenOn, box.partDate) : null
-      const before = n === null ? '' : n <= 0 ? 'The last day before you left' : n === 1 ? '1 day before you left' : `${n} days before you left`
+      const left = leaveWords(box.profile?.leaver, 'I')
+      const before = n === null ? '' : n <= 0 ? `The last day before ${left}` : n === 1 ? `1 day before ${left}` : `${n} days before ${left}`
       // the time it was written, when the diary kept it ("December 30, 2025, 11:40 PM")
       const at = String(item.date || '').match(/,\s*(\d{1,2}:\d{2}\s*(?:[AaPp]\.?[Mm]\.?)?)\s*$/)?.[1] || ''
       return done('diary', { weekday: weekday(item.writtenOn), date: [longDate(item.writtenOn), at].filter(Boolean).join(', '), before }, [], { info: 'Written in the days before', design: 'a diary page with the day it was written' })
@@ -109,7 +111,8 @@ function composeForm(item = {}, box = {}) {
       const { place, date: partedOn } = splitSub(parting?.sub)
       const kind = transportOf(box, pins)
       const longest = Math.max(String(box.toName || '').length, String(box.fromName || '').length)
-      return done('ticket', { kind, wide: longest > 10, name: TICKET_NAMES[kind] || 'Ticket', color: TICKETS[kind]?.color || '', passenger: box.toName || '', from: box.fromName || '', departs: shortDate(box.partDate || item.opensOn), returns: shortDate(box.returnDate), place: [place, partedOn].filter(Boolean).join(', ') }, parting ? [parting] : [], { info: kind ? `The night you part, and how you travel (${kind})` : 'The night you part', design: `a ${(TICKET_NAMES[kind] || 'ticket stub').toLowerCase()} with your names and dates` })
+      return done('ticket', { kind, wide: longest > 10, name: TICKET_NAMES[kind] || 'Ticket', color: TICKETS[kind]?.color || '', // the passenger is whoever is leaving: the sender's own ticket when they go, with the recipient as who it's for
+        ...(box.profile?.leaver === 'sender' ? { passenger: box.fromName || '', forName: box.toName || '' } : { passenger: box.toName || '', from: box.fromName || '' }), departs: shortDate(box.partDate || item.opensOn), returns: shortDate(box.returnDate), place: [place, partedOn].filter(Boolean).join(', ') }, parting ? [parting] : [], { info: kind ? `The night you part, and how you travel (${kind})` : 'The night you part', design: `a ${(TICKET_NAMES[kind] || 'ticket stub').toLowerCase()} with your names and dates` })
     }
     case 'anytime':
       return done('envelope', { reason: openWhenReason(item.label), to, from: box.fromName || '', ...(box.seal ? { seal: box.seal } : {}) }, [], { info: `“${item.label}”`, design: 'an envelope with that reason written on it' })

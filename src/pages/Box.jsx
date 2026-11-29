@@ -246,7 +246,7 @@ export function Seal({ box, onOpen, voiceUrl = null }) {
 
 const SECTION_TITLES = {
   tonight: 'Tonight',
-  before: 'Written before I left',
+  before: 'Written in the days before',
   scheduled: 'Letters while we’re apart',
   never: 'Things I never said',
   anytime: 'Open when…',

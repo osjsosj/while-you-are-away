@@ -4,7 +4,7 @@ import puppeteer from 'puppeteer-core'
 const OUT = process.argv[2]
 fs.mkdirSync(OUT, { recursive: true })
 const iso = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10)
-const draft = { phase1: { reasonId: 'study', relationship: 'A partner', letterIds: ['tonight', 'scheduled'], fromName: 'Sam', toName: 'Emma', startDate: iso(10), endDate: iso(130) } }
+const draft = { phase1: { reasonId: 'study', relationship: 'A partner', letterIds: ['tonight', 'scheduled'], leaver: 'them', fromName: 'Sam', toName: 'Emma', startDate: iso(10), endDate: iso(130) } }
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--hide-scrollbars'] })
 for (const w of [375, 320]) {
   const p = await b.newPage()

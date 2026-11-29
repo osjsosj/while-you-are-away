@@ -9,7 +9,7 @@ const byDate = (a, b) => (a.date || '9999').localeCompare(b.date || '9999')
 
 /** How long before the parting a diary entry was written, in words: "9 days before", "The last day". */
 export function beforeLabel(n) {
-  if (n === null || n === undefined) return 'Before you left'
+  if (n === null || n === undefined) return 'Before we parted'
   if (n <= 0) return 'The last day'
   return n === 1 ? '1 day before' : `${n} days before`
 }

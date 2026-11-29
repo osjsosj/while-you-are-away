@@ -10,7 +10,7 @@ readable signs, no logos, no brand names, no watermarks. Not glossy, not a stock
 
 ---
 
-## Batch 1 — the light on every letter, the view from their seat, the place they meet again, four envelope liners (16)
+## Batch 1 — the light on every letter, the view from their seat (or from home), the place they meet again, four envelope liners (20)
 
 ### Light across the paper (`light-{season}`), 2:3 portrait
 Every letter gets the light of the season they part in. These are used as a soft shadow layer, so ask for light and
@@ -30,6 +30,15 @@ Shown beside the ticket on the "Read this tonight" letter, chosen by how they tr
 | window-train-night.png | The view through a train window at night: small town lights and a lit railroad crossing streaking past in motion blur, the window frame and a bit of the seat edge visible, a soft reflection of the cabin light on the glass. |
 | window-bus-night.png | The view through a long-distance bus window at night: an empty highway with orange streetlights passing in soft blur, raindrops on the glass, the edge of a curtain and the window frame visible. |
 | window-car-night.png | The view through a car windshield at night on an open American highway: taillights of a truck far ahead, a green highway sign too far to read, the dashboard glow at the bottom edge, the side mirror just visible. |
+
+### What the one at home sees as the other leaves (`stay-{travel}`), 4:5 portrait
+Used on "Read this tonight" instead of the window view when the sender is the one leaving.
+| File | Prompt (+ LOOK) |
+|---|---|
+| stay-plane.png | A bedroom window at night seen from inside, a small plane's blinking lights crossing a dark sky far above the rooftops, a coat still hanging on the back of a chair in the foreground. |
+| stay-train.png | A train platform at night just after the train has left, the red tail lights small in the distance, an empty bench, warm platform lamps, a single glove left on the bench. |
+| stay-bus.png | A bus pulling away from a depot at night seen from behind, its red tail lights and the glow of its interior, wet pavement reflecting the lights. |
+| stay-car.png | Taillights of a car disappearing down a quiet residential street at dusk, seen from a front porch with the porch light on and the door half open. |
 
 ### The place they meet again (`reunion-{travel}`), 3:2 landscape
 Shown under the seal of "The day we meet again" letter once it opens.

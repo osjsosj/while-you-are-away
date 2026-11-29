@@ -5,6 +5,7 @@
  */
 import { ATLAS_FILES } from '../atlasFiles.js'
 import { kitTheme } from '../paperKit.js'
+import { leaverOf } from '../diary.js'
 
 const HAVE = new Set(ATLAS_FILES)
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s)
@@ -38,6 +39,7 @@ export function paperProfile(draft = {}) {
   const end = isDate(p1.endDate) ? p1.endDate : null
   const days = start && end ? Math.round((Date.parse(end) - Date.parse(start)) / 86400000) : null
   return {
+    leaver: leaverOf(p1),
     bond: BOND[p1.relationship] || 'friend',
     away,
     travel,
@@ -87,7 +89,8 @@ export function occasionOf(label = '') {
 export function atlasFor(form, head, item, box) {
   const travel = travelOf(box)
   switch (form) {
-    case 'ticket': return atlasUrl(`window-${travel}-night`)
+    // the recipient's tonight: their seat if they're the one leaving, what they see from home if the sender is
+    case 'ticket': return box.profile?.leaver === 'sender' ? atlasUrl(`stay-${travel}`) : atlasUrl(`window-${travel}-night`)
     case 'sealed': return atlasUrl(`reunion-${travel}`)
     case 'envelope': return atlasUrl(`liner-${moodOf(item.label)}`) || atlasUrl('liner-letters')
     case 'card': { const o = occasionOf(item.label); return o ? atlasUrl(`card-${o}`) : null }

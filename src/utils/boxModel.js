@@ -2,7 +2,7 @@
  * boxModel.js — turns a sender's draft into what the recipient may see on a given day.
  * Runs on the server (/api/box) so locked letters never leave it.
  */
-import { stampFor, formatLong, daysBetween, normalizeUnlock } from './diary.js'
+import { stampFor, formatLong, daysBetween, normalizeUnlock, leaverOf } from './diary.js'
 import { buildPetConfig } from './pet.js'
 import { getPlan, planSlots } from './plan.js'
 import { normalizeFilm } from './film.js'
@@ -40,8 +40,8 @@ export function allItems(draft) {
       items.push({
         id: `d:${e.id}`,
         section: 'before',
-        label: e.title || stampFor(e.writtenOn, start || '', 'I'),
-        stamp: stampFor(e.writtenOn, start || '', 'I'),
+        label: e.title || stampFor(e.writtenOn, start || '', 'I', leaverOf(phase1)),
+        stamp: stampFor(e.writtenOn, start || '', 'I', leaverOf(phase1)),
         date: formatLong(e.writtenOn) + (e.writtenTime ? `, ${e.writtenTime}` : ''),
         writtenOn: e.writtenOn,
         opensOn: unlock === 'mirror' && start ? addDays(start, before) : null,

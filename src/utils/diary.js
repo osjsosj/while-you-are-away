@@ -63,14 +63,27 @@ export function promptFor(isoDate, offset = 0) {
   return PROMPTS[(((n + offset) % PROMPTS.length) + PROMPTS.length) % PROMPTS.length]
 }
 
-/** "Written 12 days before you left" style stamp. `partDate` may be empty. */
-export function stampFor(writtenOn, partDate, voice = 'you') {
+const LEAVERS = { me: 'sender', them: 'recipient', both: 'both' }
+/** Who leaves, from the first steps ("Who's doing the leaving?"); unknown for boxes made before the question. */
+export const leaverOf = (phase1 = {}) => LEAVERS[phase1?.leaver] || 'unknown'
+
+/**
+ * Who leaves, in words. leaver: 'sender' | 'recipient' | 'both' | unknown (phase1.leaver, see docs/paper-atlas.md).
+ * voice 'I': the sender speaking to the recipient (letters); voice 'you': speaking to the sender (their own tools).
+ */
+export function leaveWords(leaver, voice = 'I') {
+  if (voice === 'you') return { sender: 'you leave', recipient: 'they leave', both: 'you both leave' }[leaver] || 'you part'
+  return { sender: 'I left', recipient: 'you left', both: 'we left' }[leaver] || 'we parted'
+}
+
+/** "Written 12 days before I left" style stamp. `partDate` may be empty. */
+export function stampFor(writtenOn, partDate, voice = 'you', leaver = 'sender') {
   if (!partDate) return `Written ${formatLong(writtenOn)}`
   const n = daysBetween(writtenOn, partDate)
-  const leave = voice === 'you' ? 'you leave' : 'I left'
+  const leave = leaveWords(leaver, voice === 'you' ? 'you' : 'I')
   if (n > 1) return `Written ${n} days before ${leave}`
   if (n === 1) return `Written the day before ${leave}`
-  return voice === 'you' ? 'Written the day you leave' : 'Written the day I left'
+  return `Written the day ${leave}`
 }
 
 export function formatLong(iso) {

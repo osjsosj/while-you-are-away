@@ -35,6 +35,7 @@ export default function FormHead({ form, meta, photoUrl = null, signature = null
           <dl className="lpf-ticket-main">
             {h.passenger && <div><dt>Passenger</dt><dd>{h.passenger}</dd></div>}
             {h.from && <div><dt>From</dt><dd>{h.from}</dd></div>}
+            {h.forName && <div><dt>For</dt><dd>{h.forName}</dd></div>}
             {h.departs && <div><dt>Departs</dt><dd>{h.departs}</dd></div>}
             {h.returns && <div><dt>Returns</dt><dd>{h.returns}</dd></div>}
             {h.place && <div className="lpf-ticket-wide"><dt>The last goodbye</dt><dd>{h.place}</dd></div>}

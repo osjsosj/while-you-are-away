@@ -10,6 +10,7 @@ every key comes from what the sender told us (the first steps, the planning guid
 
 | Key | Values | Comes from | Rule |
 |---|---|---|---|
+| **leaver** | `sender`, `recipient`, `both`, `unknown` | first steps: "Who's doing the leaving?" (added 2026-11-28) | I'm the one leaving → `sender`, They're the one leaving → `recipient`, We're both heading off → `both`. Boxes made before the question → `unknown`. |
 | **bond** | `partner`, `family`, `friend` | first steps: "Who are they to you?" | A partner → `partner`. A parent / A child → `family`. A friend / Someone else → `friend`. |
 | **away** | `military`, `study`, `work`, `move`, `distance`, `other` | first steps: "What's taking you two apart?" | Taken as given. `other` borrows `distance` for photos. |
 | **travel** | `plane`, `train`, `bus`, `car` | the ticket on the paper, else the reason | The ticket kind if the design step picked one. Otherwise study, work, distance and other → `plane`, military → `bus`, move → `car`. |
@@ -24,7 +25,8 @@ The keys are worked out on the server with the box (`paperProfile`) and sent as 
 
 | Letter | Photo | Chosen by | Why it feels like theirs |
 |---|---|---|---|
-| **Tonight** (ticket) | `window-{travel}-night` beside the ticket | travel | The view from the seat they'll actually be in tonight: a plane window, a train window, a bus window, a windshield. |
+| **Tonight** (ticket) | `window-{travel}-night` beside the ticket, or `stay-{travel}` when the sender is the one leaving | leaver, travel | If the recipient leaves: the view from the seat they'll be in tonight. If the sender leaves: what the recipient sees from home as they go (taillights from the porch, a plane's lights crossing the night sky). The ticket's passenger is whoever leaves. |
+| **Words** | "before I left" / "before you left" / "before we left" / "before we parted" | leaver | Diary stamps and pages say who actually left. |
 | **While apart** (weekly postcard, when the sender added no photo) | `postcard-{theme}` if the letter carries a moment; else `postcard-{season}` | the letter's moment, else the season it opens in | A printed postcard of the thing they share (the diner, the lake path, the snow) or of the season the recipient is living through when they open it. |
 | **Open when…** (envelope) | an envelope liner `liner-{mood}` | the words of the reason | Inside the flap, a photo that fits the moment it's for: a dark window for "can't sleep", rain for a bad day, a kitchen for homesick. |
 | **Special days** (card) | `card-{occasion}` | the occasion's name | Birthday candles, a Thanksgiving table, New Year's Eve lights, a graduation cap on a chair. |

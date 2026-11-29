@@ -32,10 +32,17 @@ const RELATIONSHIPS = [
 const LETTERS = ['tonight', 'before', 'scheduled', 'never', 'anytime', 'occasions', 'last']
 const LATER = 'later'
 
-const STEPS = ['reason', 'relationship', 'letters', 'names', 'dates', 'building', 'promise']
+// who leaves decides whose ticket it is, whose window they look out of, and whether letters say "before I left" or "before you left"
+const LEAVING = [
+  { id: 'me', label: 'I’m the one leaving', reply: 'Then these are the letters you leave behind.' },
+  { id: 'them', label: 'They’re the one leaving', reply: 'Then these go with them, wherever they land.' },
+  { id: 'both', label: 'We’re both heading off', reply: 'Two directions, one box. It still works.' },
+]
+
+const STEPS = ['reason', 'relationship', 'leaving', 'letters', 'names', 'dates', 'building', 'promise']
 // with a letter for tonight, the last step lets them write it right away, before signing in
 const stepsFor = (letters) => {
-  const base = letters.includes('before') ? ['reason', 'relationship', 'letters', 'opening', ...STEPS.slice(3)] : STEPS
+  const base = letters.includes('before') ? [...STEPS.slice(0, STEPS.indexOf('letters') + 1), 'opening', ...STEPS.slice(STEPS.indexOf('letters') + 1)] : STEPS
   return letters.includes('tonight') ? [...base, 'first'] : base
 }
 const UNLOCK_REPLY = {
@@ -45,6 +52,7 @@ const UNLOCK_REPLY = {
 const ASK = {
   reason: 'What’s taking you two apart?',
   relationship: 'Who are they to you?',
+  leaving: 'Who’s doing the leaving?',
   letters: 'Which letters would you like to write?',
   opening: 'When should they read what you write before you go?',
   names: 'What should we call you both?',
@@ -60,6 +68,7 @@ export default function Interview() {
       reason: p.reasonId || '',
       reasonNote: p.reasonNote || '',
       relationship: p.relationship || d.landing?.relationship || '',
+      leaver: ['me', 'them', 'both'].includes(p.leaver) ? p.leaver : '',
       letters: Array.isArray(p.letterIds) ? p.letterIds : [],
       unlock: normalizeUnlock(d.diaryUnlock),
       fromName: p.fromName || '',
@@ -90,6 +99,7 @@ export default function Interview() {
   const ready = {
     reason: !!form.reason,
     relationship: !!form.relationship,
+    leaving: !!form.leaver,
     letters: form.letters.length > 0,
     names: !errors.fromName && !errors.toName,
     dates: !errors.startDate && !errors.endDate,
@@ -106,6 +116,7 @@ export default function Interview() {
         fromName: form.fromName.trim(),
         toName: form.toName.trim(),
         relationship: form.relationship,
+        leaver: form.leaver,
         startDate: form.startDate,
         endDate: form.noEnd ? '' : form.endDate,
         reasonId: form.reason,
@@ -201,6 +212,14 @@ export default function Interview() {
             <Options>
               {RELATIONSHIPS.map((r) => (
                 <Option key={r.id} selected={form.relationship === r.id} onPick={() => { set('relationship', r.id); setReply(r.reply) }}>{r.id}</Option>
+              ))}
+            </Options>
+          )}
+
+          {key === 'leaving' && (
+            <Options>
+              {LEAVING.map((l) => (
+                <Option key={l.id} selected={form.leaver === l.id} onPick={() => { set('leaver', l.id); setReply(l.reply) }}>{l.label}</Option>
               ))}
             </Options>
           )}
