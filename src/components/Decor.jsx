@@ -18,7 +18,10 @@ export function Motif({ id, size = 48, className = '', style, label, tilt = 0, k
   // on letters and in their box: the engraved stamp for this theme, or nothing (never an emoji on the paper)
   if (kit) {
     const stamp = kitStamp(sid)
-    if (!stamp) return null
+    if (!stamp && kit !== 'prefer') return null
+  }
+  if (kit && kitStamp(sid)) {
+    const stamp = kitStamp(sid)
     return (
       <img className={`dc-motif dc-kit ${className}`} src={stamp} width={size} height={Math.round(size * 1.24)} loading="lazy" decoding="async" draggable="false"
         alt={label || ''} aria-hidden={label ? undefined : 'true'} style={{ ...style, '--tilt': `${tilt}deg` }} />

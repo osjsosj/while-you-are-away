@@ -27,6 +27,8 @@ const head = ({ title, description, url, schema }) => `<!doctype html>
 <meta property="og:description" content="${esc(description)}" />
 <meta property="og:url" content="${url}" />
 <meta property="og:site_name" content="While You’re Away" />
+<meta property="og:image" content="${SITE}/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#060B1A" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

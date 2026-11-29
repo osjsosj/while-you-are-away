@@ -2,7 +2,6 @@ import { forwardRef, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useReducedMotion } from './useScrollScene'
 import Mascot from '../../components/Mascot'
-import { Motif } from '../../components/Decor'
 import { KINDS } from './content'
 
 /*
@@ -226,7 +225,8 @@ export function Words() {
   return WORDS.map((w) => <Word key={w.word} w={w} />)
 }
 
-const KIND_ART = ['crescent-moon', 'spiral-notepad', 'airplane', 'love-letter', 'glowing-star', 'birthday-cake', 'house-with-garden']
+// one real paper piece per kind (from the paper kit): tonight, the days before, while apart, never said, open when, special days, meet again
+const KIND_ART = ['stamp-moon', 'stamp-school', 'stamp-plane', 'stamp-heart', 'stamp-rain', 'stamp-cake', 'seal-oxblood']
 const KIND_TONE = ['#18234A', '#2B2F4A', '#1F3A4D', '#4A2C3A', '#3A3550', '#4A3A22', '#5B4A2A']
 
 /** The seven kinds of letter as panels that open sideways (one at a time; tap, hover or focus). */
@@ -239,7 +239,7 @@ export function Kinds() {
         {KINDS.map((k, i) => (
           <li key={k.name} className={i === open ? 'is-open' : ''} style={{ '--tone': KIND_TONE[i] }} onMouseEnter={() => setOpen(i)}>
             <button type="button" aria-expanded={i === open} aria-controls={`kind-${i}`} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>
-              <Motif id={KIND_ART[i]} size={44} />
+              <img className="sc-kind-art" src={`/paper/${KIND_ART[i]}.webp`} alt="" width="44" height="54" loading="lazy" draggable="false" />
               <span className="sc-kind-name">{k.name}</span>
             </button>
             <div className="sc-kind-body" id={`kind-${i}`} inert={i !== open}>

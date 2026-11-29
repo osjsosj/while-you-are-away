@@ -101,7 +101,7 @@ export function FindingsPanel({ story, target, pinnedOn, letterFor, onPin, onUnp
                 return (
                   <li key={it.key} className={`we-find-item we-find-item--${it.pin.kind}`}>
                     <div className="we-find-top">
-                      {it.sticker ? <Motif id={it.sticker} size={34} /> : <span className="we-find-mark" aria-hidden="true">{KIND_MARK[it.pin.kind]}</span>}
+                      {it.sticker ? <Motif id={it.sticker} kit="prefer" size={34} /> : <span className="we-find-mark" aria-hidden="true">{KIND_MARK[it.pin.kind]}</span>}
                       <div className="we-find-text">
                         <span className="we-find-kind">{KIND_NAME[it.pin.kind]}{it.from === 'talk' ? ', from your planning talk' : ''}</span>
                         <span className="we-find-title">{it.title}</span>

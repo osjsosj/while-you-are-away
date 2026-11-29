@@ -22,6 +22,7 @@ import { ChatInvite, FindingsPanel, PinList, StoryEntry } from '../components/St
 import { loadLocalChat } from '../utils/chat/local'
 import DesignWhy from '../components/DesignWhy'
 import { track } from '../utils/track'
+import { kitStamp } from '../utils/paperKit'
 import '../styles/editor.css'
 import './diary.css'
 import { letterForm } from '../utils/design/letterForm'
@@ -500,7 +501,7 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
           {item && <button type="button" className="we-remove" onClick={removeItem}>Remove this letter</button>}
         </div>
         <p className="we-saved" aria-live="polite">
-          {stuck.length > 0 && <span className="we-stuck">{stuck.map((id) => <Motif key={id} id={id} size={22} label={stickerLabel(id)} />)} from your words, stuck on this letter.</span>}
+          {stuck.some(kitStamp) && <span className="we-stuck">{stuck.filter(kitStamp).map((id) => <Motif key={id} id={id} kit size={22} label={stickerLabel(id)} />)} from your words, on this letter.</span>}
           Saved as you type.
         </p>
       </article>
@@ -523,7 +524,7 @@ function DecorStrip({ decor, onEdit }) {
         <span className="we-decor-title">{STYLES[decor.style].name} paper{bits.length ? `, ${bits.join(', ')}` : ''}</span>
         <span className="we-decor-sub">How every letter is dressed. Change it any time.</span>
       </span>
-      <span className="we-decor-motifs" aria-hidden="true">{(decor.motifs || []).slice(0, 2).map((m) => <Motif key={m.id} id={m.id} size={30} />)}</span>
+      <span className="we-decor-motifs" aria-hidden="true">{(decor.motifs || []).slice(0, 2).map((m) => <Motif key={m.id} id={m.id} kit="prefer" size={30} />)}</span>
     </button>
   )
 }

@@ -123,7 +123,7 @@
 .sc-kinds-list > li.is-open { flex-grow: 6; }
 .sc-kinds-list button { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; padding: 22px 18px; border: none; background: none; color: var(--moon); text-align: left; cursor: pointer; }
 .sc-kind-name { font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
-.sc-kinds-list > li:not(.is-open) .sc-kind-name { writing-mode: vertical-rl; white-space: nowrap; }
+.sc-kinds-list > li:not(.is-open) .sc-kind-name { writing-mode: vertical-rl; text-orientation: sideways; white-space: nowrap; }
 .sc-kind-body { position: absolute; left: 22px; right: 22px; bottom: 24px; opacity: 0; transform: translateY(12px); transition: opacity 400ms ease 120ms, transform 600ms var(--ease) 120ms; }
 .sc-kinds-list > li.is-open .sc-kind-body { opacity: 1; transform: none; }
 .sc-kind-body p { max-width: 26em; font-size: var(--step-body); line-height: 1.5; color: var(--mist); }
@@ -134,7 +134,7 @@
   .sc-kinds-list > li.is-open { min-height: 230px; }
   .sc-kinds-list button { flex-direction: row; align-items: center; min-height: 64px; padding: 10px 16px; }
   .sc-kinds-list > li:not(.is-open) .sc-kind-name { writing-mode: horizontal-tb; }
-  .sc-kinds-list button .dc-motif { width: 36px; height: 36px; }
+  .sc-kinds-list button .sc-kind-art { width: 36px; }
   .sc-kind-body { left: 16px; right: 16px; bottom: 16px; }
 }
 
@@ -173,3 +173,6 @@
 .ws-mobile-menu summary { white-space: nowrap; }
 /* short screens: the title steps down less, so it never meets the bubbles */
 @media (max-height: 760px) { .ws main > .sc-now { --step: 1.5svh; } }
+
+/* the paper piece for each kind of letter */
+.sc-kind-art { width: 46px; height: auto; transform: rotate(-4deg); filter: drop-shadow(0 3px 5px rgba(0, 0, 0, .35)); }

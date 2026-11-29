@@ -67,3 +67,25 @@ The sealed letter presses the pair's initials into the seal, so the wax needs a 
 | seal-blank-navy.png | The same blank wax seal in deep navy blue, smooth flat empty center, no design, matte real wax. |
 | seal-blank-forest.png | The same blank wax seal in deep forest green, smooth flat empty center, no design, matte real wax. |
 | seal-blank-gold.png | The same blank wax seal in muted antique gold, smooth flat empty center, no design, matte real wax. |
+
+# Batch 2 (2026-11-28) — make these next, with the same STYLE line
+Section E above (blank wax seals) is part of this batch too.
+
+## F. Pieces for two kinds of letter that have no piece yet
+The homepage shows one real piece per kind of letter. "The days before" and "Open when…" borrow other stamps for now.
+| File | Prompt (add the STYLE line) |
+|---|---|
+| object-diary.png | A small closed linen-covered diary, faded navy cloth cover, a thin ribbon bookmark hanging out of the bottom, slightly worn corners. |
+| object-envelope.png | One cream paper envelope seen from the front, the words "open when…" handwritten in pencil in the middle in loose cursive, slightly creased, a little worn at the corners. |
+
+## G. The brand mark as a real object (Instagram profile picture, app icon)
+| File | Prompt |
+|---|---|
+| brand-seal.png | A single round wax seal in warm amber gold wax, uneven organic edges, pressed with a simple emblem: a small solid circle inside a thin ring, centered. Matte real wax, photographed from directly above on a plain deep navy blue paper background, soft even light. Not a cartoon, not a 3D render, no text. |
+| brand-seal-clear.png | The same amber wax seal with the circle-inside-a-ring emblem, transparent background (PNG), photographed from directly above, matte real wax. |
+
+## H. Still-life photos for Pinterest and Instagram backgrounds (no people)
+| File | Prompt |
+|---|---|
+| still-desk.png | A realistic photograph from directly above of a wooden desk near a window at dusk: a few cream letters, two envelopes with vintage engraved postage stamps, a pencil, a strip of masking tape and a dark red wax seal. Warm low light, soft shadows, lots of empty space on the left side for text. No people, no hands, no readable writing, no logos. 2:3 portrait. |
+| still-suitcase.png | A realistic photograph of an open suitcase on a bed, half packed with a folded sweater, and a small bundle of letters tied with string resting on top. Soft morning window light, calm and quiet, empty space at the top for text. No people, no readable writing, no logos. 2:3 portrait. |
