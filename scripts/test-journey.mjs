@@ -16,7 +16,7 @@ test('diary days read as plain English, never D-n', () => {
   assert.equal(beforeLabel(9), '9 days before')
   assert.equal(beforeLabel(1), '1 day before')
   assert.equal(beforeLabel(0), 'The last day')
-  assert.equal(beforeLabel(null), 'Before you left')
+  assert.equal(beforeLabel(null), 'Before we parted') // no date: it can't know who left (docs/paper-atlas.md)
   assert.deepEqual(beforeMark(9), { big: '9', small: 'days' })
   assert.deepEqual(beforeMark(1), { big: '1', small: 'day' })
   assert.deepEqual(beforeMark(0), { big: 'Last', small: 'day' })
