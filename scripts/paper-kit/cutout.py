@@ -98,8 +98,15 @@ for f in sorted(os.listdir(RAW)):
         continue
     kid = f[:-4]
     im = Image.open(os.path.join(RAW, f))
-    if kid.startswith('stamp-'):
+    # images that already come with a transparent background (ChatGPT can make these) are kept as they are
+    clear = im.mode in ('RGBA', 'LA') and im.getchannel('A').getextrema()[0] < 16
+    if clear and not kid.startswith('paper-') and kid not in NAMES:
+        made[kid] = save(im.convert('RGBA'), kid, 520 if kid.startswith('tape-') else 360 if kid.startswith(('stamp-', 'seal-', 'object-')) else 300)
+    elif kid.startswith('stamp-'):
         made[kid] = save(cut(im), kid, 360)
+    elif kid.startswith(('tape-', 'flower-', 'seal-', 'object-')):
+        # one object on white, from ChatGPT without transparency
+        made[kid] = save(cut(im, tol=22), kid, 520 if kid.startswith('tape-') else 360 if kid.startswith(('seal-', 'object-')) else 300)
     elif kid in NAMES:
         rgba = cut(im, tol=22)
         boxes = components(rgba)

@@ -33,3 +33,6 @@ liquid-glass-js/
 .claude/settings.local.json
 animation/*/build/shots/
 animation/*/build/*.log
+
+# raw images for the paper kit (the cut, optimized files live in public/paper)
+scripts/paper-kit/inbox/*.png
