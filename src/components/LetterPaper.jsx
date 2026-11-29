@@ -48,9 +48,10 @@ export default function LetterPaper({
   const chars = paras.join(' ').length
   // a few lines read like a postcard; a short letter with a photo leads with the photo
   const layout = chars > 0 && chars <= 220 && !videoUrl ? 'postcard' : photoUrl && chars < 400 ? 'photo-first' : 'letter'
+  const hold = kitTape(d.style, title)
   const photo = photoUrl && (
     <figure className="lp-photo">
-      {d.tape && kitTape(d.style) && <img className="lp-tape" src={kitTape(d.style)} alt="" aria-hidden="true" draggable="false" />}
+      {d.tape && hold && <img className={hold.includes('clip') ? 'lp-tape lp-clip' : 'lp-tape'} src={hold} alt="" aria-hidden="true" draggable="false" />}
       {d.style === 'quiet' && <><span className="lp-corner lp-corner--tl" aria-hidden="true" /><span className="lp-corner lp-corner--br" aria-hidden="true" /></>}
       <img src={photoUrl} alt="" loading="lazy" />
     </figure>

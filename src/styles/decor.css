@@ -50,10 +50,10 @@
 .lp-body p + p { margin-top: 0.95em; }
 
 .lp-photo { position: relative; width: min(86%, 380px); margin: 26px auto 6px; padding: 10px 10px 34px; background: #fff; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.45); transform: rotate(-1.6deg); }
-.lp-photo img { display: block; width: 100%; height: auto; background: #EEE8DC; }
+.lp-photo img:not(.lp-tape) { display: block; width: 100%; height: auto; background: #EEE8DC; }
 .lp--quiet .lp-photo { padding: 0; box-shadow: none; transform: none; width: 100%; }
 .lp--quiet .lp-photo img { border-radius: 4px; }
-.lp-tape { position: absolute; top: -14px; left: 50%; width: 104px; height: auto; transform: translateX(-50%) rotate(2.5deg); pointer-events: none; user-select: none; opacity: .92; }
+.lp-tape { position: absolute; z-index: 1; top: -14px; left: 50%; width: 104px; max-width: none; height: auto; transform: translateX(-50%) rotate(2.5deg); pointer-events: none; user-select: none; opacity: .92; }
 .lp-corner { position: absolute; width: 20px; height: 20px; border: 0 solid #A0A5AD; }
 .lp-corner--tl { top: -5px; left: -5px; border-top-width: 2px; border-left-width: 2px; }
 .lp-corner--br { bottom: -5px; right: -5px; border-bottom-width: 2px; border-right-width: 2px; }
@@ -366,7 +366,10 @@
 .wb-sheet--night, .gn-paper.wb-sheet--night { --kit-paper: url(/paper/paper-night.webp); }
 .wb-sheet--scrapbook, .gn-paper.wb-sheet--scrapbook { --kit-paper: url(/paper/paper-scrapbook.webp); }
 .wb-sheet--flowers, .gn-paper.wb-sheet--flowers { --kit-paper: url(/paper/paper-flowers.webp); }
-.wb-sheet--flowers::before, .gn-paper.wb-sheet--flowers::before { opacity: .45; }
+.wb-sheet--flowers::before, .gn-paper.wb-sheet--flowers::before { opacity: .6; }
 .wb-sheet--quiet, .gn-paper.wb-sheet--quiet { --kit-paper: url(/paper/paper-quiet.webp); }
 @media print { .wb-sheet::before, .gn-paper::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 .gn-paper { position: relative; }
+.lp-clip { top: -18px; left: 22px; width: 92px; transform: rotate(-8deg); opacity: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.dl-stamp--kit { display: inline-block; line-height: 0; transform: rotate(var(--tilt, 0deg)); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .25)); }
+.dl-stamp--kit img { width: 100%; height: auto; }

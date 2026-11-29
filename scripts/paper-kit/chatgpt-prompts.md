@@ -58,3 +58,12 @@ These need a full-frame texture without transparency:
 | paper-scrapbook.png | Full frame close-up scan of light brown kraft paper, natural fibers and small flecks, very even light, no objects, no text, seamless texture. |
 | paper-flowers.png | Full frame close-up scan of soft blush handmade cotton rag paper with tiny embedded petal flecks, very even light, no objects, no text, seamless texture. |
 | paper-quiet.png | Full frame close-up scan of bright white heavy cold-press watercolor paper, fine tooth, very even light, no objects, no text, seamless texture. |
+
+## E. Blank wax seals (for the pair's own initials; batch 2)
+The sealed letter presses the pair's initials into the seal, so the wax needs a smooth, empty center.
+| File | Prompt (add the STYLE line) |
+|---|---|
+| seal-blank-oxblood.png | A single round wax seal in deep oxblood red, uneven organic edges where the wax spread, a smooth flat empty center with no design or letters, matte real wax with a slight raised rim. |
+| seal-blank-navy.png | The same blank wax seal in deep navy blue, smooth flat empty center, no design, matte real wax. |
+| seal-blank-forest.png | The same blank wax seal in deep forest green, smooth flat empty center, no design, matte real wax. |
+| seal-blank-gold.png | The same blank wax seal in muted antique gold, smooth flat empty center, no design, matte real wax. |

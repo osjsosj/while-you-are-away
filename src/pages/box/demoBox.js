@@ -80,7 +80,7 @@ export function demoBox(token = 'demo') {
       accent: null,
       pet: null,
       signature: null,
-      decor: { style: 'night', motifs: [] },
+      decor: { style: 'night', motifs: [], tape: true },
       sealVoice: null,
       timeline: [
         { date: addDays(today, -60), label: 'We booked the train tickets for the move.', emoji: '' },

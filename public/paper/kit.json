@@ -1,15 +1,9 @@
 {
- "flower-lavender": {
-  "file": "/paper/flower-lavender.webp",
-  "w": 177,
-  "h": 502,
-  "bytes": 21416
- },
- "flower-fern": {
-  "file": "/paper/flower-fern.webp",
-  "w": 267,
-  "h": 467,
-  "bytes": 32126
+ "flower-baby": {
+  "file": "/paper/flower-baby.webp",
+  "w": 300,
+  "h": 334,
+  "bytes": 35014
  },
  "flower-daisy": {
   "file": "/paper/flower-daisy.webp",
@@ -17,11 +11,65 @@
   "h": 361,
   "bytes": 10668
  },
+ "flower-fern": {
+  "file": "/paper/flower-fern.webp",
+  "w": 267,
+  "h": 467,
+  "bytes": 32126
+ },
+ "flower-lavender": {
+  "file": "/paper/flower-lavender.webp",
+  "w": 177,
+  "h": 502,
+  "bytes": 21416
+ },
+ "flower-leaf": {
+  "file": "/paper/flower-leaf.webp",
+  "w": 300,
+  "h": 279,
+  "bytes": 21472
+ },
+ "flower-poppy": {
+  "file": "/paper/flower-poppy.webp",
+  "w": 300,
+  "h": 462,
+  "bytes": 30582
+ },
+ "flower-rose": {
+  "file": "/paper/flower-rose.webp",
+  "w": 300,
+  "h": 405,
+  "bytes": 34482
+ },
+ "object-clip": {
+  "file": "/paper/object-clip.webp",
+  "w": 360,
+  "h": 118,
+  "bytes": 15690
+ },
+ "object-corners": {
+  "file": "/paper/object-corners.webp",
+  "w": 360,
+  "h": 115,
+  "bytes": 8804
+ },
+ "object-postmark": {
+  "file": "/paper/object-postmark.webp",
+  "w": 360,
+  "h": 157,
+  "bytes": 21992
+ },
+ "object-ticket": {
+  "file": "/paper/object-ticket.webp",
+  "w": 360,
+  "h": 189,
+  "bytes": 24144
+ },
  "paper-flowers": {
   "file": "/paper/paper-flowers.webp",
   "w": 600,
   "h": 1200,
-  "bytes": 45780
+  "bytes": 48532
  },
  "paper-night": {
   "file": "/paper/paper-night.webp",
@@ -33,13 +81,31 @@
   "file": "/paper/paper-quiet.webp",
   "w": 600,
   "h": 1200,
-  "bytes": 14304
+  "bytes": 26812
  },
  "paper-scrapbook": {
   "file": "/paper/paper-scrapbook.webp",
   "w": 600,
   "h": 1200,
   "bytes": 107664
+ },
+ "seal-navy": {
+  "file": "/paper/seal-navy.webp",
+  "w": 360,
+  "h": 361,
+  "bytes": 27642
+ },
+ "seal-oxblood": {
+  "file": "/paper/seal-oxblood.webp",
+  "w": 360,
+  "h": 353,
+  "bytes": 25912
+ },
+ "stamp-beach": {
+  "file": "/paper/stamp-beach.webp",
+  "w": 360,
+  "h": 240,
+  "bytes": 42968
  },
  "stamp-bike": {
   "file": "/paper/stamp-bike.webp",
@@ -53,11 +119,47 @@
   "h": 291,
   "bytes": 54044
  },
+ "stamp-cake": {
+  "file": "/paper/stamp-cake.webp",
+  "w": 360,
+  "h": 289,
+  "bytes": 53292
+ },
+ "stamp-camera": {
+  "file": "/paper/stamp-camera.webp",
+  "w": 360,
+  "h": 253,
+  "bytes": 48596
+ },
+ "stamp-car": {
+  "file": "/paper/stamp-car.webp",
+  "w": 360,
+  "h": 241,
+  "bytes": 38740
+ },
+ "stamp-cat": {
+  "file": "/paper/stamp-cat.webp",
+  "w": 360,
+  "h": 240,
+  "bytes": 44870
+ },
+ "stamp-city": {
+  "file": "/paper/stamp-city.webp",
+  "w": 360,
+  "h": 241,
+  "bytes": 40888
+ },
  "stamp-coffee": {
   "file": "/paper/stamp-coffee.webp",
   "w": 360,
   "h": 277,
   "bytes": 47630
+ },
+ "stamp-dog": {
+  "file": "/paper/stamp-dog.webp",
+  "w": 360,
+  "h": 382,
+  "bytes": 64850
  },
  "stamp-flower": {
   "file": "/paper/stamp-flower.webp",
@@ -65,11 +167,35 @@
   "h": 441,
   "bytes": 59652
  },
+ "stamp-heart": {
+  "file": "/paper/stamp-heart.webp",
+  "w": 360,
+  "h": 240,
+  "bytes": 44306
+ },
+ "stamp-holiday": {
+  "file": "/paper/stamp-holiday.webp",
+  "w": 360,
+  "h": 381,
+  "bytes": 72800
+ },
+ "stamp-home": {
+  "file": "/paper/stamp-home.webp",
+  "w": 360,
+  "h": 270,
+  "bytes": 50150
+ },
  "stamp-moon": {
   "file": "/paper/stamp-moon.webp",
   "w": 360,
   "h": 457,
   "bytes": 80884
+ },
+ "stamp-mountain": {
+  "file": "/paper/stamp-mountain.webp",
+  "w": 360,
+  "h": 240,
+  "bytes": 51166
  },
  "stamp-music": {
   "file": "/paper/stamp-music.webp",
@@ -77,11 +203,29 @@
   "h": 466,
   "bytes": 77036
  },
+ "stamp-pizza": {
+  "file": "/paper/stamp-pizza.webp",
+  "w": 360,
+  "h": 272,
+  "bytes": 51076
+ },
  "stamp-plane": {
   "file": "/paper/stamp-plane.webp",
   "w": 360,
   "h": 435,
   "bytes": 61664
+ },
+ "stamp-rain": {
+  "file": "/paper/stamp-rain.webp",
+  "w": 360,
+  "h": 388,
+  "bytes": 68466
+ },
+ "stamp-school": {
+  "file": "/paper/stamp-school.webp",
+  "w": 360,
+  "h": 290,
+  "bytes": 58354
  },
  "stamp-ship": {
   "file": "/paper/stamp-ship.webp",
@@ -95,11 +239,23 @@
   "h": 480,
   "bytes": 85808
  },
+ "stamp-sun": {
+  "file": "/paper/stamp-sun.webp",
+  "w": 360,
+  "h": 240,
+  "bytes": 47212
+ },
  "stamp-train": {
   "file": "/paper/stamp-train.webp",
   "w": 360,
   "h": 400,
   "bytes": 66138
+ },
+ "tape-kraft": {
+  "file": "/paper/tape-kraft.webp",
+  "w": 520,
+  "h": 124,
+  "bytes": 14550
  },
  "tape-masking": {
   "file": "/paper/tape-masking.webp",
@@ -113,10 +269,16 @@
   "h": 129,
   "bytes": 9956
  },
- "tape-kraft": {
-  "file": "/paper/tape-kraft.webp",
+ "tape-washi-grid": {
+  "file": "/paper/tape-washi-grid.webp",
   "w": 520,
-  "h": 124,
-  "bytes": 14550
+  "h": 174,
+  "bytes": 12192
+ },
+ "tape-washi-sage": {
+  "file": "/paper/tape-washi-sage.webp",
+  "w": 520,
+  "h": 178,
+  "bytes": 11162
  }
 }
