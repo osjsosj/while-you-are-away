@@ -15,6 +15,7 @@ they meet again. The time apart grew something.
 | When | Decision |
 |---|---|
 | 2026-11-29 | **It grows by the calendar and is always grown on the return day.** It hatches a week in (sooner for a short time apart), is young about a third of the way through, grown on the return day. With no return date, 90 days. |
+| 2026-11-29 | **Letters before we meet: only for recipients of a paid box, $9.99** (the same as the box). The recipient's replies go in with them, each under the letter it answers. |
 | 2026-11-29 | **What they write becomes things it keeps.** One keepsake per letter that got a reply (not per reply, so writing more never farms it), one per letter written back for the days before they meet. Each is a paper-kit piece tied to that letter. |
 
 ## Rules that follow from the box's promises
@@ -26,6 +27,5 @@ they meet again. The time apart grew something.
 ## Still open (asked of the owner)
 
 - The art style (real, cartoon, anime), from the ChatGPT samples.
-- Who sees "letters before we meet" and its price (understood: only recipients of a paid box, $9.99).
 - The AI "what we both remembered" page: quotes side by side, no verdicts or scores (the 2026-11-25 decision).
 - A native app: later, once the web version is used.
