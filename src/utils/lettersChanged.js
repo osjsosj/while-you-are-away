@@ -83,8 +83,7 @@ export function changedFacts(items = [], replies = [], partDate, returnDate) {
   return { letters: letters.length, replies: replies.length, words: wordCount, days }
 }
 
-/** Whether there's enough to read yet: three replies, or the day they meet again with at least one. */
-export function changedReady(replies = [], returnDate, today) {
-  const n = replies.filter((r) => r && r.body).length
-  return n >= 3 || (n >= 1 && isISO(returnDate) && isISO(today) && today >= returnDate)
+/** Whether there's anything to read: at least one reply. It's read only for the offer to write back before they meet. */
+export function changedReady(replies = []) {
+  return replies.some((r) => r && r.body)
 }

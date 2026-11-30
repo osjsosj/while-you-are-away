@@ -116,7 +116,7 @@ export function designRecord(deco, lift, ctx = {}) {
     if (d.kind === 'text') return { ...base, f: d.font, c: d.color, b: d.bg, n: d.text.length, ko: hasHangul(d.text) ? 1 : 0 }
     return base
   })
-  return cleanDesign({ v: 1, items, lift: cleanLift(lift).map(short), form: ctx.form, paper: ctx.paper, section: ctx.section, bond: ctx.bond, slot: ctx.slot })
+  return cleanDesign({ v: 2, items, lift: cleanLift(lift).map(short), form: ctx.form, paper: ctx.paper, section: ctx.section, bond: ctx.bond, slot: ctx.slot, away: ctx.away, season: ctx.season, leaver: ctx.leaver, span: ctx.span, length: ctx.length, photo: ctx.photo, voice: ctx.voice })
 }
 
 /** Only the design record's own shape survives (server and client alike). */
@@ -132,7 +132,11 @@ export function cleanDesign(rec) {
   }
   const lift = Array.isArray(rec.lift) ? [...new Set(rec.lift.filter((p) => KIT_SHORT.has(p)))].slice(0, MAX_DECO) : []
   if (!items.length && !lift.length) return null
-  return { v: 1, items, lift, form: word(rec.form), paper: word(rec.paper), section: word(rec.section), bond: word(rec.bond), slot: typeof rec.slot === 'string' && /^[a-z0-9]{1,24}$/.test(rec.slot) ? rec.slot : null }
+  return {
+    v: rec.v === 2 ? 2 : 1, items, lift, form: word(rec.form), paper: word(rec.paper), section: word(rec.section), bond: word(rec.bond), slot: typeof rec.slot === 'string' && /^[a-z0-9]{1,24}$/.test(rec.slot) ? rec.slot : null,
+    // v2: the letter's context, kept for later use (docs/design-data.md); still no words, names or photos
+    away: word(rec.away), season: word(rec.season), leaver: word(rec.leaver), span: word(rec.span), length: ['short', 'medium', 'long'].includes(rec.length) ? rec.length : null, photo: rec.photo ? 1 : 0, voice: rec.voice ? 1 : 0,
+  }
 }
 
 /** Where an item sits, as CSS (the letter is an inline-size container, so cqw is its width). */

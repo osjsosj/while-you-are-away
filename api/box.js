@@ -190,7 +190,7 @@ async function changed(req, res, box) {
   const all = replies || []
   const facts = changedFacts(view.items, all, view.box.partDate, view.box.returnDate)
   const base = { facts, partDate: view.box.partDate, returnDate: view.box.returnDate }
-  if (!changedReady(all, view.box.returnDate, today)) return res.status(200).json({ changed: { ...base, ready: false, moments: [] } })
+  if (!changedReady(all)) return res.status(200).json({ changed: { ...base, ready: false, moments: [] } })
 
   const { data: row, error } = await db().from('box_changed').select('moments, hidden, source_key, made_at').eq('box_user_id', box.userId).maybeSingle()
   if (missingTable(error)) return res.status(200).json({ changed: null })

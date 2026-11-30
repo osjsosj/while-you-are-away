@@ -1,4 +1,5 @@
-/* QA (needs npm run dev): "What these letters changed" in the demo box (the recipient) and on the demo hand-over page
+/* QA (needs npm run dev): "What these letters changed" inside the offer to write back before they meet (the demo box),
+ * and gone from the demo hand-over page
  * (the sender), with the local sample in place of the AI. Opens a group, hides a moment.
  *   node scripts/qa/letters-changed.mjs <out dir> */
 import fs from 'node:fs'
@@ -8,7 +9,7 @@ const OUT = process.argv[2]
 fs.mkdirSync(OUT, { recursive: true })
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--hide-scrollbars'] })
-const read = (p) => p.evaluate(() => { const s = document.querySelector('.lc'); s?.scrollIntoView({ block: 'start' }); return s ? { facts: [...s.querySelectorAll('.lc-facts div')].map((d) => d.innerText.replace(/\s+/g, ' ')), groups: [...s.querySelectorAll('.lc-head')].map((h) => h.innerText.replace(/\s+/g, ' ')), quotes: s.querySelectorAll('.lc-quote').length, wait: s.querySelector('.lc-wait')?.innerText || '' } : null })
+const read = (p) => p.evaluate(() => { const s = document.querySelector('.wb-before .lc') || document.querySelector('.lc'); s?.scrollIntoView({ block: 'start' }); return s ? { facts: [...s.querySelectorAll('.lc-facts div')].map((d) => d.innerText.replace(/\s+/g, ' ')), groups: [...s.querySelectorAll('.lc-head')].map((h) => h.innerText.replace(/\s+/g, ' ')), quotes: s.querySelectorAll('.lc-quote').length, wait: s.querySelector('.lc-wait')?.innerText || '' } : null })
 for (const w of [375, 320]) {
   const p = await b.newPage()
   const errs = []

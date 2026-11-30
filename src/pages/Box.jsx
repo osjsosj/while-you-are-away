@@ -111,13 +111,17 @@ export default function Box() {
   const firstOpen = useRef(null)
   const [doneId, setDoneId] = useState(null)
   const [replyFocus, setReplyFocus] = useState(false)
-  // What these letters changed: asked for once per visit; the server reads again only when something new was written
+  // What these letters changed: read only for the offer to write back before they meet (the page that asks them to pay),
+  // once per visit; the server reads again only when something new was written
   const [changed, setChanged] = useState(null)
   const askedChanged = useRef(false)
   useEffect(() => {
-    if (!data || askedChanged.current || !(data.replies || []).length) return
+    if (!data || askedChanged.current) return
+    const day = data.today || localISODate()
+    const offer = (data.opened || []).length >= 2 && data.box?.mode !== 'before' && (data.replies || []).length > 0 && !!beforeMeetDraft({ box: data.box, items: data.items, replies: data.replies, today: day })
+    if (!offer) return
     askedChanged.current = true
-    post({ action: 'changed', today: data.today || localISODate() }).then((r) => setChanged(r?.changed || null)).catch(() => {})
+    post({ action: 'changed', today: day }).then((r) => setChanged(r?.changed || null)).catch(() => {})
   }, [data, post])
 
   const reported = useRef(false)
@@ -195,7 +199,7 @@ export default function Box() {
           if (tearReady && id === lastItem.id && ticketItem) { setOpenId(ticketItem.id); markOpened(ticketItem.id); return }
           setOpenId(id); markOpened(id)
         }}
-        story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><BackReplies box={box} /><LettersChanged changed={changed} fromName={box.fromName} toName={box.toName} viewer="recipient" onHide={(id) => post({ action: 'hideMoment', id }).catch(() => {})} /><WriteBack box={box} opened={opened.length} items={items} replies={replies} today={today} /></>}
+        story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><BackReplies box={box} /><WriteBack box={box} opened={opened.length} items={items} replies={replies} today={today} changed={changed} onHide={(id) => post({ action: 'hideMoment', id }).catch(() => {})} /></>}
       />
       <InstallHint token={token} />
       {doneId && (
@@ -565,7 +569,7 @@ function KeepIt({ box, onOpen }) {
 }
 
 /** After a few letters, the recipient can make a box of their own for the sender. Their names are filled in on this phone only. */
-export function WriteBack({ box, opened, items = [], replies = [], today = localISODate(), preview = false }) {
+export function WriteBack({ box, opened, items = [], replies = [], today = localISODate(), preview = false, changed = null, onHide }) {
   const navigate = useNavigate()
   const [busyDraft, setBusyDraft] = useState(false)
   const them = (box.fromName || '').trim()
@@ -589,6 +593,7 @@ export function WriteBack({ box, opened, items = [], replies = [], today = local
         <p className="wb-before-kicker">Your turn</p>
         <h2 id="wb-back-title">Letters for {them}, before you meet again</h2>
         <p className="wb-quiet">{them} wrote for your time apart. Now write a few for {them} to open in the days before {formatLong(box.returnDate)}.</p>
+        {changed?.ready && changed.moments?.length > 0 && <LettersChanged changed={changed} fromName={them} toName={box.toName} viewer="recipient" onHide={onHide} />}
         {before.backReplies.length > 0 && (
           <div className="wb-before-replies">
             <p className="wb-before-replies-title">What I wrote back <span>goes in with your letters</span></p>

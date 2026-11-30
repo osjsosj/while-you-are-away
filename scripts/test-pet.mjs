@@ -58,7 +58,7 @@ const found = checkMoments([
 eq('a moment survives only with words really in the source it names (spacing aside)', found.map((m) => [m.one, m.quotes.map((q) => q.who), m.date]), [['misunderstanding the letters cleared up', ['sender', 'recipient'], '2026-12-10']])
 eq('moments of a kind are counted together; a hidden one is left out', groupMoments([...found, { ...found[0], id: 'other' }], ['other']).map((g) => [g.many, g.moments.length]), [['misunderstandings the letters cleared up', 1]])
 eq('the counted facts', changedFacts(L, R, '2026-12-09', '2027-03-31'), { letters: 2, replies: 1, words: 28, days: 112 })
-eq('ready after three replies, or on the day they meet with one', [changedReady(R, '2027-03-31', '2027-01-01'), changedReady(R, '2027-03-31', '2027-03-31'), changedReady([...R, ...R, ...R], null, '2027-01-01')], [false, true, true])
+eq('ready with one reply, never with none', [changedReady(R), changedReady([]), changedReady([{ body: '' }])], [true, false, false])
 
 console.log(failed ? `\n${failed} failed` : '\nall passed')
 process.exit(failed ? 1 : 0)

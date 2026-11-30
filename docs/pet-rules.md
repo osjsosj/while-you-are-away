@@ -73,6 +73,11 @@ advice, or words of its own put in their mouths. A misunderstanding is only name
   exists the section stays hidden. The privacy page says what is sent and kept. The owner created the table on
   2026-11-29 (checked: the live project answers for `box_changed`).
 
+- 2026-11-30 · **Moved into the offer** (owner's call): "What these letters changed" is read and shown only inside the
+  recipient's invitation to write letters back before they meet (the page that asks them to pay), as the reason to
+  write back. It's gone from the Until tab and from the sender's hand-over page. It reads once there is a reply and the
+  offer shows; the moments stay stored in `box_changed` for later use.
+
 ## Still open (asked of the owner)
 
 - The art style (real, cartoon, anime), from the ChatGPT samples.

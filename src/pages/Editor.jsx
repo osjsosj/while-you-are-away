@@ -538,7 +538,9 @@ function logDesign(slot, content, deco, lift) {
     const d = getDraft()
     const p1 = d.phase1 || {}
     const form = letterForm({ id: slot.id, section: slot.section, label: slot.label, opensOn: slot.opensOn, writtenOn: slot.writtenOn, pins: content.pins || [] }, { fromName: p1.fromName, toName: p1.toName, partDate: p1.startDate, returnDate: p1.endDate, transport: d.decor?.ticket?.kind })
-    const design = designRecord(deco, lift, { form: form?.form, paper: d.decor?.style, section: slot.section, bond: paperProfile(d).bond, slot: slot.id })
+    const pr = paperProfile(d)
+    const chars = String(content.letter || '').length
+    const design = designRecord(deco, lift, { form: form?.form, paper: d.decor?.style, section: slot.section, bond: pr.bond, slot: slot.id, away: pr.away, season: pr.season, leaver: pr.leaver, span: pr.span, length: chars < 300 ? 'short' : chars < 1200 ? 'medium' : 'long', photo: !!content.photo, voice: !!content.voice })
     if (design) track('letter_decorated', { design })
   } catch { /* the log must never get in the way of the letter */ }
 }

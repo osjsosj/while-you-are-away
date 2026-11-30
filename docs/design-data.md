@@ -57,8 +57,10 @@ AI on data already collected can be unfair or deceptive.
 ## The steps (decided one at a time)
 
 1. **Collect** — done 2026-11-29: schema v1, privacy notice, server-side shape check, tests.
-2. **Decide what the AI should do** — samples shown 2026-11-30 (https://claude.ai/artifact/MWwg9CdpXzZE7AhEKK2WMG),
-   owner's pick open. The task decides which data matters.
+2. **Decide what the AI should do** — decided 2026-11-30: **nothing goes into the service yet; keep the data well so
+   it can be used later.** The record grew to v2 (the letter's context: why apart, season, who leaves, how long apart,
+   letter length, whether it has a photo or voice note), and the AI's "What these letters changed" moments are kept in
+   `box_changed`. The three uses below stay on the shelf (samples: https://claude.ai/artifact/MWwg9CdpXzZE7AhEKK2WMG).
    - **A · Picked for this letter** (recommended first): the pieces most used on letters like this one (bond, letter
      kind, paper) at the front of the tray, with why. Needs dozens of designs; counts, no model. Logs what was picked and
      whether a suggestion was used.
