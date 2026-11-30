@@ -57,9 +57,17 @@ AI on data already collected can be unfair or deceptive.
 ## The steps (decided one at a time)
 
 1. **Collect** — done 2026-11-29: schema v1, privacy notice, server-side shape check, tests.
-2. **Decide what the AI should do** — open. The task decides which data matters. Candidates: suggest a starting
-   decoration for a letter (form + paper + bond → items); suggest where a chosen piece goes; rank kit pieces per
-   relationship and letter kind.
+2. **Decide what the AI should do** — samples shown 2026-11-30 (https://claude.ai/artifact/MWwg9CdpXzZE7AhEKK2WMG),
+   owner's pick open. The task decides which data matters.
+   - **A · Picked for this letter** (recommended first): the pieces most used on letters like this one (bond, letter
+     kind, paper) at the front of the tray, with why. Needs dozens of designs; counts, no model. Logs what was picked and
+     whether a suggestion was used.
+   - **B · Where others put it**: after placing a piece, dashed spots where others put it on that form; tap to snap.
+     Needs hundreds; clustering positions, still no model.
+   - **C · Start me off**: a whole starting look (three or four pieces) to keep, swap or clear. Needs thousands; first
+     the most common layout, later a trained layout model (LayoutTransformer family).
+   - For all: show why a suggestion appears; use a choice in counts only when at least five different visitors made
+     it, so no one's own layout is ever shown back; words and photos were never kept; suggestions can be turned off.
 3. **Enough data, cleaned** — one design per letter (the last Done per visitor and `slot`), drop empty and test
    traffic, check balance across bonds, papers and forms.
 4. **Training format** — JSONL: input = the letter's context, output = the items in a fixed order, numbers rounded to
