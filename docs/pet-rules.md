@@ -24,8 +24,29 @@ they meet again. The time apart grew something.
 - It doesn't talk. It's a pet two people raise, not a mascot.
 - Keepsakes always point at something the two of them wrote.
 
+## What these letters changed (direction set 2026-11-29, sample 7 awaiting confirmation)
+
+The owner's aim: show, as data, what changed because of the letters, the moments that make this box precious. Not a
+fixed list of categories: the AI reads the letters and replies together, understands what was going on, and finds the
+moments, such as the times they found they felt the same, or a misunderstanding a letter cleared up.
+
+How it works:
+
+- **Read:** every letter, every reply and every letter written back, in order, with who wrote it and when. Nothing the
+  other person couldn't already see goes in (letters are the recipient's to read, replies the sender's).
+- **Find:** moments, each with a short plain name the AI gives it from their words ("a misunderstanding the letters
+  cleared up", "times you found you felt the same", "things said for the first time"), the date, and the **exact
+  quotes it came from** (both sides when there are two). The server checks every quote is word for word in a letter or
+  reply and drops any moment whose quotes aren't.
+- **Count:** moments are grouped by name and counted; next to them the plain counted facts (letters, replies, words,
+  days apart) and a line of when the moments happened.
+- **Each of them** can hide any moment, and can write a note on one (a keepsake for the fox).
+
+What it never does: a relationship score or grade, a judgment of who was right, guesses about feelings nobody wrote,
+advice, or words of its own put in their mouths. A misunderstanding is only named when a reply says it was cleared up.
+
 ## Still open (asked of the owner)
 
 - The art style (real, cartoon, anime), from the ChatGPT samples.
-- The AI "what we both remembered" page: quotes side by side, no verdicts or scores (the 2026-11-25 decision).
+- Sample 7, "What these letters changed", as above.
 - A native app: later, once the web version is used.
