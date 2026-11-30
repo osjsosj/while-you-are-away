@@ -494,7 +494,7 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
         />
         <MomentMedia value={{ photo: content.photo || null, video: content.video || null, voice: content.voice || null }} onChange={(v) => onChange(v)} />
         <button type="button" className="we-decorate" onClick={() => setDecorating(true)}>
-          <span aria-hidden="true">✦</span> {decoCount ? `Decorated (${decoCount}). Change it` : 'Decorate this letter'}
+          <span className="we-decorate-main"><span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 3h12v14H4z" strokeDasharray="2 2" /><path d="M7 7h6v5H7z" /></svg></span> {decoCount ? `Decorated (${decoCount}). Change it` : 'Decorate this letter'}</span>
           <span className="we-decorate-sub">Stamps, tape, your own words and photos, wherever you like</span>
         </button>
         {decorating && (

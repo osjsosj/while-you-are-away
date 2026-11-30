@@ -192,9 +192,9 @@ export default function LetterDecorator({ initial = [], initialLift = [], previe
       )}
 
       <nav className="ld-tools" aria-label="Add">
-        <button type="button" onClick={() => setTray(tray === 'pieces' ? null : 'pieces')} aria-expanded={tray === 'pieces'}><span aria-hidden="true">✦</span>Stamps &amp; tape</button>
+        <button type="button" onClick={() => setTray(tray === 'pieces' ? null : 'pieces')} aria-expanded={tray === 'pieces'}><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 3h12v14H4z" strokeDasharray="2 2" /><path d="M7 7h6v5H7z" /></svg></span>Stamps</button>
         <button type="button" onClick={() => { setDraft((x) => ({ ...x, text: '', editing: null })); setTray(tray === 'text' ? null : 'text') }} aria-expanded={tray === 'text'}><span aria-hidden="true">Aa</span>Words</button>
-        <button type="button" onClick={() => fileRef.current?.click()}><span aria-hidden="true">▣</span>Photo</button>
+        <button type="button" onClick={() => fileRef.current?.click()}><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="1.5" /><path d="M3 13l4-4 3 3 2-2 5 5" /><circle cx="13" cy="8" r="1.3" /></svg></span>Photo</button>
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { addPhoto(e.target.files?.[0]); e.target.value = '' }} />
       </nav>
 

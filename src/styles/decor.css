@@ -398,8 +398,10 @@
 .dl-photo { display: block; padding: 4% 4% 14%; background: #FFFDF8; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5); }
 .dl-photo img, .dl-photo-empty { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #EEE8DC; }
 
-/* The ticket's stub on the recipient's own letter: the days to the return, then torn off on the day they meet again */
-.lpf-stub-count { align-content: center; justify-items: center; gap: 8px; padding: 10px 0; }
+/* The ticket's stub on the recipient's own letter: the days to the return, then torn off on the day they meet again.
+   Its words never set the ticket's height (size containment), so a decorated ticket looks the same in the editor and for the recipient. */
+.lpf-ticket-stub { contain: size; min-height: 120px; }
+.lpf-stub-count { align-content: center; justify-items: center; gap: 8px; padding: 12px 0; }
 .lpf-stub-count b { font-size: 22px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--lpf-tk, var(--lp-accent)) 46%, #10131C); }
 .lp--night .lpf-stub-count b { color: #F0B341; }
 .lpf-stub-tear { margin: 0; padding: 0; border-top: 0; border-right: 0; border-bottom: 0; background: color-mix(in srgb, var(--lpf-tk, var(--lp-accent)) 14%, transparent); font: inherit; cursor: pointer; border-radius: 0 9px 9px 0; }
