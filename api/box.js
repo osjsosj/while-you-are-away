@@ -1,6 +1,8 @@
 import { randomBytes } from 'node:crypto'
 import { db, isPaid, paidTier, hasKeepsake, upgradeBase } from './_lib/server.js'
 import { recipientView, allItems, trustedToday } from '../src/utils/boxModel.js'
+import { changedFacts, changedReady } from '../src/utils/lettersChanged.js'
+import { readChanged } from './_lib/changed.js'
 
 /**
  * /api/box
@@ -9,6 +11,7 @@ import { recipientView, allItems, trustedToday } from '../src/utils/boxModel.js'
  *   POST {action:'keepsake'} + Authorization: Bearer …  → { tier, book? } (every letter and reply, for the keepsake book)
  *   GET  ?token=…&today=YYYY-MM-DD                                           → recipient view
  *   POST ?token=… {action:'reply', itemId, body} | {action:'open', itemId}    → { ok }
+ *   POST ?token=… {action:'changed'} → { changed } · {action:'hideMoment', id} → { ok }  (What these letters changed)
  */
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
@@ -150,6 +153,8 @@ async function view(req, res, box) {
 
 async function act(req, res, box) {
   const { action, itemId, body } = req.body || {}
+  if (action === 'changed') return await changed(req, res, box)
+  if (action === 'hideMoment') return await hideMoment(req, res, box)
   if (typeof itemId !== 'string' || itemId.length > 80) return res.status(400).json({ error: 'invalid_item' })
   const today = trustedToday(req.body?.today)
   const item = allItems(box.draft).find((it) => it.id === itemId)
@@ -168,6 +173,55 @@ async function act(req, res, box) {
     return res.status(200).json({ ok: true, reply: data })
   }
   return res.status(400).json({ error: 'invalid_action' })
+}
+
+/*
+ * What these letters changed (docs/pet-rules.md): the moments found in the open letters and the replies, each with the
+ * exact quotes it came from. Read once and kept; read again only when something new was written, at most once a day,
+ * so a box costs a few cents now and then, not on every visit. Either of them can hide a moment, for both.
+ */
+const READ_GAP_MS = 20 * 3600 * 1000
+const missingTable = (error) => error && (error.code === '42P01' || /box_changed/.test(error.message || ''))
+
+async function changed(req, res, box) {
+  const today = trustedToday(req.body?.today)
+  const view = recipientView(box.draft, today)
+  const { data: replies } = await db().from('box_replies').select('item_id, body, created_at').eq('box_user_id', box.userId).order('created_at', { ascending: true })
+  const all = replies || []
+  const facts = changedFacts(view.items, all, view.box.partDate, view.box.returnDate)
+  const base = { facts, partDate: view.box.partDate, returnDate: view.box.returnDate }
+  if (!changedReady(all, view.box.returnDate, today)) return res.status(200).json({ changed: { ...base, ready: false, moments: [] } })
+
+  const { data: row, error } = await db().from('box_changed').select('moments, hidden, source_key, made_at').eq('box_user_id', box.userId).maybeSingle()
+  if (missingTable(error)) return res.status(200).json({ changed: null })
+  if (error) throw error
+  const key = `${view.items.filter((it) => it.open && it.letter).length}:${all.length}`
+  let moments = row?.moments || []
+  const hidden = row?.hidden || []
+  const due = !row || (row.source_key !== key && Date.now() - Date.parse(row.made_at) > READ_GAP_MS)
+  if (due) {
+    try {
+      const out = await readChanged({ items: view.items, replies: all, fromName: view.box.fromName, toName: view.box.toName })
+      moments = out.moments
+      if (out.usage) console.log('changed read', JSON.stringify({ in: out.usage.input_tokens, cached: out.usage.cache_read_input_tokens || 0, out: out.usage.output_tokens, moments: moments.length }))
+      const { error: saveError } = await db().from('box_changed').upsert({ box_user_id: box.userId, moments, hidden, source_key: key, made_at: new Date().toISOString() }, { onConflict: 'box_user_id' })
+      if (saveError) console.warn('changed save', saveError.message)
+    } catch (err) {
+      console.warn('changed read failed', err?.message || err)
+    }
+  }
+  return res.status(200).json({ changed: { ...base, ready: true, moments: moments.filter((m) => !hidden.includes(m.id)) } })
+}
+
+async function hideMoment(req, res, box) {
+  const id = typeof req.body?.id === 'string' ? req.body.id.slice(0, 20) : ''
+  if (!/^[a-z0-9]{1,20}$/.test(id)) return res.status(400).json({ error: 'invalid_id' })
+  const { data: row, error } = await db().from('box_changed').select('hidden').eq('box_user_id', box.userId).maybeSingle()
+  if (error || !row) return res.status(404).json({ error: 'not_found' })
+  const hidden = [...new Set([...(row.hidden || []), id])].slice(-200)
+  const { error: saveError } = await db().from('box_changed').update({ hidden }).eq('box_user_id', box.userId)
+  if (saveError) throw saveError
+  return res.status(200).json({ ok: true })
 }
 
 /** Replace media refs with signed URLs, in place. Refs outside the sender's own folder are dropped. */

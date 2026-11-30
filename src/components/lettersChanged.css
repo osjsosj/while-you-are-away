@@ -1,0 +1,32 @@
+/* What these letters changed (docs/pet-rules.md, sample 7) */
+.lc { display: grid; gap: 14px; width: 100%; margin: 24px 0; padding: 20px 16px; border-radius: 18px; background: #F6F3EA; color: #1B2536; text-align: left; }
+.lc-title { margin: 0; font-family: var(--serif, 'Literata', Georgia, serif); font-size: 24px; font-weight: 600; line-height: 1.2; color: #1B2536; text-wrap: balance; }
+.lc-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 12px 8px; border-radius: 14px; background: #FFFDF7; border: 1px solid #DDD6C6; text-align: center; }
+@media (min-width: 360px) { .lc-facts { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; } }
+.lc-facts div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.lc-facts dd { margin: 0; font-family: var(--serif, 'Literata', Georgia, serif); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lc-facts dt { font-size: 12px; color: #5A6273; }
+.lc-sub { margin: 0; font-size: 15px; font-weight: 700; color: #1B2536; }
+.lc-wait { margin: 0; font-size: 15px; line-height: 1.55; color: #3D4657; text-wrap: pretty; }
+.lc-groups { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.lc-group { border-radius: 14px; background: #FFFDF7; border: 1px solid #DDD6C6; overflow: hidden; }
+.lc-group.is-open { background: #1B2536; border-color: #1B2536; color: #F6F3EA; }
+.lc-head { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 52px; padding: 12px 14px; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.lc-head b { flex: none; min-width: 24px; font-family: var(--serif, 'Literata', Georgia, serif); font-size: 26px; line-height: 1; color: #8A5A0C; font-variant-numeric: tabular-nums; }
+.lc-group.is-open .lc-head b { color: #F0B341; }
+.lc-head span { flex: 1; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.lc-head small { flex: none; font-size: 13px; color: #5A6273; }
+.lc-group.is-open .lc-head small { color: #C9D0DC; }
+.lc-head:focus-visible, .lc-hide:focus-visible { outline: 2px solid #F0B341; outline-offset: 2px; }
+.lc-moment { display: grid; gap: 10px; margin: 0 14px 14px; padding-top: 12px; border-top: 1px solid rgba(246, 243, 234, .16); }
+.lc-quote { display: grid; gap: 4px; margin: 0; }
+.lc-who { font-size: 12px; font-weight: 600; color: #C9D0DC; overflow-wrap: anywhere; }
+.lc-words { font-family: var(--serif, 'Literata', Georgia, serif); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.lc-moment-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: #A9B3C6; }
+.lc-hide { min-height: 40px; padding: 0 4px; border: 0; background: none; color: #C9D0DC; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.lc-time { display: grid; gap: 6px; }
+.lc-line { position: relative; height: 16px; margin: 0 6px; }
+.lc-line::before { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: #DDD6C6; }
+.lc-line i { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #8A5A0C; }
+.lc-ends { display: flex; justify-content: space-between; font-size: 12px; color: #5A6273; }
+.lc-note { margin: 0; font-size: 13px; line-height: 1.5; color: #5A6273; text-wrap: pretty; }

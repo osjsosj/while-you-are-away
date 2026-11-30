@@ -23,6 +23,7 @@ import Mascot, { Says } from '../components/Mascot'
 import { loadMove } from '../utils/mascot'
 import { STARTERS, PROMISES, stingOf, stingExcerpt, withStarter } from '../utils/kindWords'
 import { beforeMeetDraft } from '../utils/beforeMeet'
+import LettersChanged from '../components/LettersChanged'
 import './box.css'
 
 /* The recipient's letter box, opened from the link the sender hands over. */
@@ -71,6 +72,11 @@ function useBox(token) {
   }, [load])
 
   const post = async (payload) => {
+    if (import.meta.env.DEV && token.startsWith('demo') && payload.action === 'changed') {
+      const { demoChanged } = await import('./box/demoBox')
+      return { changed: await demoChanged({ items: data?.items || [], replies: data?.replies || [], partDate: data?.box?.partDate, returnDate: data?.box?.returnDate }) }
+    }
+    if (import.meta.env.DEV && token.startsWith('demo') && payload.action === 'hideMoment') return { ok: true }
     if (import.meta.env.DEV && token.startsWith('demo')) {
       return { reply: { item_id: payload.itemId, body: payload.body, created_at: new Date().toISOString() } }
     }
@@ -105,6 +111,14 @@ export default function Box() {
   const firstOpen = useRef(null)
   const [doneId, setDoneId] = useState(null)
   const [replyFocus, setReplyFocus] = useState(false)
+  // What these letters changed: asked for once per visit; the server reads again only when something new was written
+  const [changed, setChanged] = useState(null)
+  const askedChanged = useRef(false)
+  useEffect(() => {
+    if (!data || askedChanged.current || !(data.replies || []).length) return
+    askedChanged.current = true
+    post({ action: 'changed', today: data.today || localISODate() }).then((r) => setChanged(r?.changed || null)).catch(() => {})
+  }, [data, post])
 
   const reported = useRef(false)
   useEffect(() => {
@@ -181,7 +195,7 @@ export default function Box() {
           if (tearReady && id === lastItem.id && ticketItem) { setOpenId(ticketItem.id); markOpened(ticketItem.id); return }
           setOpenId(id); markOpened(id)
         }}
-        story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><BackReplies box={box} /><WriteBack box={box} opened={opened.length} items={items} replies={replies} today={today} /></>}
+        story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><BackReplies box={box} /><LettersChanged changed={changed} fromName={box.fromName} toName={box.toName} viewer="recipient" onHide={(id) => post({ action: 'hideMoment', id }).catch(() => {})} /><WriteBack box={box} opened={opened.length} items={items} replies={replies} today={today} /></>}
       />
       <InstallHint token={token} />
       {doneId && (

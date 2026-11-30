@@ -7,6 +7,7 @@ import { supabase, getUser } from '../utils/supabase'
 import { migrateDraftMedia, NeedSignInError } from '../utils/media'
 import { allItems, recipientView } from '../utils/boxModel'
 import FoxNews from '../components/FoxNews'
+import LettersChanged from '../components/LettersChanged'
 import { formatLong, localISODate } from '../utils/diary'
 import SignInModal from '../components/SignInModal'
 import FlowFrame from '../components/FlowFrame'
@@ -34,6 +35,7 @@ export default function Export() {
   const [copied, setCopied] = useState(false)
   const [replies, setReplies] = useState([])
   const [openedIds, setOpenedIds] = useState([])
+  const [changed, setChanged] = useState(null)
 
   const labels = useMemo(() => Object.fromEntries(allItems(getDraft()).map((i) => [i.id, i.label])), [])
   // every written letter as it will read once open, with the stickers from its words: what the fox's keepsakes come from
@@ -45,7 +47,9 @@ export default function Export() {
       setLink(`${window.location.origin}/b/demo`)
       // two sample replies on the first written letters, so the page shows what comes back
       const written = recipientView(getDraft(), '9999-12-31').items.slice(0, 2)
-      setReplies(written.map((it, i) => ({ item_id: it.id, body: i ? 'I still have the voicemail.' : 'I remember it like this: you kept apologizing to the wind.', created_at: new Date(Date.now() - i * 86400000).toISOString() })))
+      const sample = written.map((it, i) => ({ item_id: it.id, body: i ? 'I still have the voicemail.' : 'I remember it like this: you kept apologizing to the wind.', created_at: new Date(Date.now() - i * 86400000).toISOString() }))
+      setReplies(sample)
+      import('./box/demoBox').then(({ demoChanged }) => demoChanged({ items: written.map((x) => ({ ...x, open: true })), replies: sample, partDate: getDraft().phase1?.startDate, returnDate: getDraft().phase1?.endDate })).then(setChanged)
       return setStage('live')
     }
     if (!supabase) return setStage('ready')
@@ -61,6 +65,11 @@ export default function Export() {
     ])
     setReplies(r || [])
     setOpenedIds((o || []).map((x) => x.item_id))
+    // What these letters changed, read from the box the recipient sees (the server decides when to read again)
+    if ((r || []).length) {
+      fetch(`/api/box?token=${encodeURIComponent(box.share_token)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'changed', today: localISODate() }) })
+        .then((x) => (x.ok ? x.json() : null)).then((x) => setChanged(x?.changed || null)).catch(() => {})
+    }
   }, [])
 
   useEffect(() => {
@@ -208,6 +217,7 @@ export default function Export() {
             <section className="wh-replies" aria-labelledby="wh-replies-title">
               <h2 id="wh-replies-title">From {toName}</h2>
               {openedIds.length > 0 && <div className="wh-sky"><Constellation ids={openedIds} /></div>}
+              <LettersChanged changed={changed} fromName={draft.phase1?.fromName} toName={toName} viewer="sender" onHide={(id) => link && fetch(`/api/box?token=${encodeURIComponent(link.split('/b/')[1] || '')}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'hideMoment', id }) }).catch(() => {})} />
               <FoxNews partDate={draft.phase1?.startDate} returnDate={draft.phase1?.endDate} today={localISODate()} items={letters} replies={replies} toName={toName} />
               <p className="wh-note">{openedIds.length ? `${toName} has opened ${openedIds.length} ${openedIds.length === 1 ? 'letter' : 'letters'}. Each one is a star in their sky.` : 'Nothing opened yet.'}</p>
               {replies.length === 0 ? (

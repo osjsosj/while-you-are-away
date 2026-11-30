@@ -96,3 +96,20 @@ export function demoBox(token = 'demo') {
     film: null,
   }
 }
+
+/**
+ * Local development only: "What these letters changed" for a sample box, without the AI. The moments quote the sample's
+ * own letters and replies and go through the same quote check as real ones (checkMoments).
+ */
+export async function demoChanged({ items = [], replies = [], partDate, returnDate }) {
+  const { changedSources, checkMoments, changedFacts } = await import('../../utils/lettersChanged')
+  const { sources, byId } = changedSources(items, replies)
+  const letter = sources.find((s) => s.who === 'sender')
+  const answers = sources.filter((s) => s.who === 'recipient')
+  const firstLine = (t) => (String(t).split(/(?<=[.!?])\s+/)[0] || '').trim()
+  const raw = []
+  if (letter && answers[0]) raw.push({ one: 'time you found you felt the same', many: 'times you found you felt the same', quotes: [{ source: letter.id, text: firstLine(letter.text) }, { source: answers[0].id, text: firstLine(answers[0].text) }] })
+  if (answers[1]) raw.push({ one: 'memory you both kept', many: 'memories you both kept', quotes: [{ source: answers[1].id, text: firstLine(answers[1].text) }] })
+  if (answers[0]) raw.push({ one: 'thing said for the first time', many: 'things said for the first time', quotes: [{ source: answers[0].id, text: answers[0].text.split(/(?<=[.!?])\s+/).pop() }] })
+  return { facts: changedFacts(items, replies, partDate, returnDate), partDate, returnDate, ready: replies.length > 0, moments: checkMoments(raw, byId) }
+}

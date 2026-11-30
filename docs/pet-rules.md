@@ -61,6 +61,17 @@ advice, or words of its own put in their mouths. A misunderstanding is only name
   December 16"), what it picked up from the latest letter answered, and what it keeps (the kit piece of each answered
   letter). The egg is drawn; the fox's own picture comes with the art.
 
+- 2026-11-29 · **What these letters changed** (sample 7; `src/utils/lettersChanged.js`, `api/_lib/changed.js`, the
+  `changed` and `hideMoment` actions in `api/box.js`, `src/components/LettersChanged.jsx`; QA
+  `scripts/qa/letters-changed.mjs`; one real read: `node --env-file=.env.local scripts/try-changed.mjs`). Shown to both:
+  in the recipient's box (Until) and on the sender's hand-over page, once there are three replies (or on the day they
+  meet, with one). Sonnet 5.5 reads the opened letters and the replies once; every quote is checked word for word
+  against its source; read again only when something new was written, at most once a day. Measured on the sample story
+  (10 letters, 4 replies): about $0.007 and 3 seconds per read. It found a misunderstanding cleared up, a memory both
+  kept and a thing said for the first time, and left out the sore line ("You always made us late though. Whatever.").
+  Stored in `public.box_changed` (`supabase/changed.sql`, to run once in the Supabase SQL Editor); until that table
+  exists the section stays hidden. The privacy page says what is sent and kept.
+
 ## Still open (asked of the owner)
 
 - The art style (real, cartoon, anime), from the ChatGPT samples.
