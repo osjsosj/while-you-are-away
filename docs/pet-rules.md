@@ -45,6 +45,10 @@ How it works:
 What it never does: a relationship score or grade, a judgment of who was right, guesses about feelings nobody wrote,
 advice, or words of its own put in their mouths. A misunderstanding is only named when a reply says it was cleared up.
 
+## Built
+
+- 2026-11-29 · **Writing back kindly** (samples 3 and 4) in the recipient's reply box: Perigan's sign, four starters, three small promises, and a gentle second look at a line that might sting (`src/utils/kindWords.js`, QA `scripts/qa/kind-reply.mjs`). It never changes a word and never blocks sending. The sign uses Perigan until the fox art exists. Events: `reply_check` shown / reread / sent, no words kept.
+
 ## Still open (asked of the owner)
 
 - The art style (real, cartoon, anime), from the ChatGPT samples.

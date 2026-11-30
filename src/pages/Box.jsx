@@ -21,6 +21,7 @@ import { sheetStyle } from '../utils/design/paperStyle'
 import { StickerArtContext } from '../utils/stickerArt'
 import Mascot, { Says } from '../components/Mascot'
 import { loadMove } from '../utils/mascot'
+import { STARTERS, PROMISES, stingOf, stingExcerpt, withStarter } from '../utils/kindWords'
 import './box.css'
 
 /* The recipient's letter box, opened from the link the sender hands over. */
@@ -346,6 +347,21 @@ function LetterSheetBody({ item, replies, toName, fromName, stub = null, onTear,
   }, [focusReply])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // a gentle second look at a line that might sting: shown once per wording, never blocks, never changes a word
+  const [check, setCheck] = useState(null)
+  const [checked, setChecked] = useState('')
+  const excerpt = check ? stingExcerpt(text, check) : null
+  const reread = () => {
+    const el = document.getElementById('wb-reply-input')
+    track('reply_check', { kind: 'reread' }, { anon: false })
+    setChecked(text)
+    setCheck(null)
+    if (el && check) { el.focus(); el.setSelectionRange(check.index, check.index + check.phrase.length) }
+  }
+  const addStarter = (s) => {
+    setText((t) => withStarter(t, s))
+    setTimeout(() => { const el = document.getElementById('wb-reply-input'); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length) } }, 0)
+  }
   const [sent, setSent] = useState(0) // bumps on each reply sent, so the pelican flies off again
   useEffect(() => {
     if (!sent) return
@@ -361,8 +377,12 @@ function LetterSheetBody({ item, replies, toName, fromName, stub = null, onTear,
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev }
   }, [onClose])
 
-  const send = async () => {
+  const send = async (force = false) => {
     if (!text.trim()) return
+    const sting = stingOf(text)
+    if (sting && !force && checked !== text) { setCheck(sting); track('reply_check', { kind: 'shown' }, { anon: false }); return }
+    if (force) track('reply_check', { kind: 'sent' }, { anon: false })
+    setCheck(null)
     setBusy(true)
     setError('')
     try {
@@ -424,9 +444,29 @@ function LetterSheetBody({ item, replies, toName, fromName, stub = null, onTear,
               <p className="wb-reply-date">{new Date(r.created_at).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</p>
             </div>
           ))}
+          <div className="wb-kind">
+            <span className="wb-kind-bird" aria-hidden="true"><Mascot move="idle" size={56} /></span>
+            <p className="wb-kind-sign">Perigan carries kind words best.</p>
+          </div>
+          <div className="wb-starters" role="group" aria-label="Start with">
+            {STARTERS.map((s) => <button key={s} type="button" className="wb-starter" onClick={() => addStarter(s)}>{s}</button>)}
+          </div>
           <label htmlFor="wb-reply-input" className="wb-sr">Your reply</label>
-          <textarea id="wb-reply-input" className="wb-textarea" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={`Write something back${fromName ? ` to ${fromName}` : ''}…`} />
-          <button type="button" className="wb-btn" onClick={send} disabled={busy || !text.trim()}>{busy ? 'Sending…' : 'Send reply'}</button>
+          <textarea id="wb-reply-input" className="wb-textarea" rows={4} value={text} onChange={(e) => { setText(e.target.value); if (check) setCheck(null) }} placeholder={`Write something back${fromName ? ` to ${fromName}` : ''}…`} />
+          <ul className="wb-promises">{PROMISES.map((p) => <li key={p}>{p}</li>)}</ul>
+          {check && (
+            <div className="wb-check" role="alertdialog" aria-labelledby="wb-check-title" aria-describedby="wb-check-why">
+              <p id="wb-check-title" className="wb-check-title">This line might sting.</p>
+              <p className="wb-check-quote">“{excerpt.before}<mark>{excerpt.phrase}</mark>{excerpt.after}”</p>
+              <p id="wb-check-why" className="wb-check-why">Words like this can sound like an old argument, even when you don’t mean one. Want to read it once more?</p>
+              <div className="wb-check-actions">
+                <button type="button" className="wb-btn" onClick={reread}>Read it again</button>
+                <button type="button" className="wb-check-send" onClick={() => send(true)}>Send it as it is</button>
+              </div>
+              <p className="wb-check-note">We never change your words. It’s your reply.</p>
+            </div>
+          )}
+          {!check && <button type="button" className="wb-btn" onClick={() => send()} disabled={busy || !text.trim()}>{busy ? 'Sending…' : 'Send reply'}</button>}
           {error && <p className="wb-error" role="alert">{error}</p>}
           {sent > 0 && (
             <p className="wb-sent" role="status" key={sent}>

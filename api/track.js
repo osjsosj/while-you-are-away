@@ -25,6 +25,8 @@ const NAMES = new Set([
   'letters_written',
   // the letter for tonight, written in the first steps before signing in
   'first_letter',
+  // the gentle second look before a reply is sent: shown, read again, or sent as it was (no words are kept)
+  'reply_check',
   // design choices from decorating a letter, with none of the words or photos (docs/design-data.md)
   'letter_decorated',
 ])

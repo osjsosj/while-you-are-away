@@ -181,3 +181,22 @@
 .wb-done-later { min-height: 44px; border: 0; background: none; color: #C9D0DC; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 @keyframes wbDoneUp { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .wb-done { animation: none; } }
+
+/* Writing back kindly (docs/pet-rules.md): a sign from Perigan, starters, three small promises, a gentle second look */
+.wb-kind { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.wb-kind-bird { flex: none; display: inline-flex; min-width: 64px; justify-content: center; }
+.wb-kind-sign { margin: 0; padding: 8px 12px; border-radius: 12px; background: #FFFDF8; border: 1px solid var(--paper-line); font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.15; color: var(--ink); }
+.wb-starters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.wb-starter { min-height: 40px; padding: 0 14px; border: 1.5px solid var(--paper-line); border-radius: 999px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.wb-starter:hover { border-color: var(--ink); }
+.wb-starter:focus-visible, .wb-check-send:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.wb-promises { display: grid; gap: 4px; margin: 12px 0; padding: 12px 16px; list-style: none; border-radius: 12px; background: rgba(27, 37, 54, .05); font-size: 14px; line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+.wb-check { display: grid; gap: 8px; margin: 12px 0 0; padding: 16px; border-radius: 16px; background: #101934; color: #F4F1E6; }
+.wb-check-title { margin: 0; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.wb-check-quote { margin: 0; padding: 12px; border-radius: 12px; background: #F6F3EA; color: var(--ink); font-family: var(--serif); font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
+.wb-check-quote mark { padding: 0 2px; border-radius: 4px; background: #F7D58C; color: var(--ink); }
+.wb-check-why { margin: 0; font-size: 15px; line-height: 1.55; color: #DDE2EC; text-wrap: pretty; }
+.wb-check-actions { display: grid; gap: 4px; }
+.wb-check-actions .wb-btn { width: 100%; margin: 0; background: #F0B341; color: #101A33; }
+.wb-check-send { min-height: 44px; border: 0; background: none; color: #C9D0DC; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+.wb-check-note { margin: 0; font-size: 13px; color: #A9B3C6; text-align: center; text-wrap: balance; }
