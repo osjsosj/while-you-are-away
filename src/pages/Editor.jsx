@@ -21,6 +21,7 @@ import { drawSticker, PaymentRequiredError, SignInRequiredError } from '../utils
 import { ChatInvite, FindingsPanel, PinList, StoryEntry } from '../components/StoryFinds'
 import { loadLocalChat } from '../utils/chat/local'
 import DesignWhy from '../components/DesignWhy'
+import { BEFORE_INFO } from '../utils/beforeMeet'
 import LetterPaper from '../components/LetterPaper'
 import LetterDecorator from '../components/LetterDecorator'
 import { designRecord } from '../utils/design/deco'
@@ -214,6 +215,7 @@ export default function Editor() {
             p1={p1}
             onOpen={setOpenId}
             onPlan={setPlan}
+            info={sec === 'occasions' && draft.madeBack === 'before' ? { ...BEFORE_INFO, blurb: `${BEFORE_INFO.blurb}${draft.backReplies?.length ? ` Your ${draft.backReplies.length} ${draft.backReplies.length === 1 ? 'reply goes' : 'replies go'} in with them, each under the letter it answers.` : ''}` } : null}
           />
         ))}
 
@@ -266,8 +268,8 @@ export default function Editor() {
   )
 }
 
-function Section({ sec, plan, slots, caps, p1, onOpen, onPlan }) {
-  const info = SECTION_INFO[sec]
+function Section({ sec, plan, slots, caps, p1, onOpen, onPlan, info: infoOverride = null }) {
+  const info = infoOverride || SECTION_INFO[sec]
   const listKey = ADDABLE[sec]
   const [adding, setAdding] = useState(false)
   if (sec === 'tonight' && !plan.tonight) return null

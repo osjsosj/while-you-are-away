@@ -48,6 +48,14 @@ advice, or words of its own put in their mouths. A misunderstanding is only name
 ## Built
 
 - 2026-11-29 · **Writing back kindly** (samples 3 and 4) in the recipient's reply box: Perigan's sign, four starters, three small promises, and a gentle second look at a line that might sting (`src/utils/kindWords.js`, QA `scripts/qa/kind-reply.mjs`). It never changes a word and never blocks sending. The sign uses Perigan until the fox art exists. Events: `reply_check` shown / reread / sent, no words kept.
+- 2026-11-29 · **Letters before we meet** (sample 6, `src/utils/beforeMeet.js`, QA `scripts/qa/before-meet.mjs`). In a
+  box with a day to meet again still ahead (every live box is paid), after two letters are read, the recipient sees
+  "Letters for Sam, before you meet again": their replies going along, and the three days (a week before, the night
+  before, the day). Starting writes a draft with the names and who is away mirrored, the new box ending on the same day,
+  and the replies attached; it opens straight in the editor ("Before we meet again"). It never overwrites a box the
+  phone is already making. $9.99 at hand-over, the usual checkout. The sender's box then shows "What Emma wrote back",
+  each reply under the letter it answered. With no return date, or once it has passed, the old "Write letters for Sam"
+  offer stays.
 
 ## Still open (asked of the owner)
 

@@ -22,6 +22,7 @@ import { StickerArtContext } from '../utils/stickerArt'
 import Mascot, { Says } from '../components/Mascot'
 import { loadMove } from '../utils/mascot'
 import { STARTERS, PROMISES, stingOf, stingExcerpt, withStarter } from '../utils/kindWords'
+import { beforeMeetDraft } from '../utils/beforeMeet'
 import './box.css'
 
 /* The recipient's letter box, opened from the link the sender hands over. */
@@ -180,7 +181,7 @@ export default function Box() {
           if (tearReady && id === lastItem.id && ticketItem) { setOpenId(ticketItem.id); markOpened(ticketItem.id); return }
           setOpenId(id); markOpened(id)
         }}
-        story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><WriteBack box={box} opened={opened.length} /></>}
+        story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><BackReplies box={box} /><WriteBack box={box} opened={opened.length} items={items} replies={replies} today={today} /></>}
       />
       <InstallHint token={token} />
       {doneId && (
@@ -550,10 +551,47 @@ function KeepIt({ box, onOpen }) {
 }
 
 /** After a few letters, the recipient can make a box of their own for the sender. Their names are filled in on this phone only. */
-export function WriteBack({ box, opened, preview = false }) {
+export function WriteBack({ box, opened, items = [], replies = [], today = localISODate(), preview = false }) {
   const navigate = useNavigate()
+  const [busyDraft, setBusyDraft] = useState(false)
   const them = (box.fromName || '').trim()
   if (opened < 2 || !them) return null
+  // a box with a day they meet again: letters back for the last days before it, with the replies along
+  const before = box.mode === 'before' ? null : beforeMeetDraft({ box, items, replies, today })
+  if (before) {
+    const startBefore = () => {
+      if (preview) return
+      const d = getDraft()
+      const p = d.phase1 || {}
+      // never touch a box this phone is already making
+      if ((p.toName || p.fromName) && d.madeBack !== 'before') { setBusyDraft(true); return }
+      if (d.madeBack !== 'before') saveDraft(before)
+      track('make_back', { where: 'before_meet' }, { anon: false })
+      navigate('/editor?utm_source=box&utm_medium=before_meet')
+    }
+    const answered = [...new Set(before.backReplies.map((r) => r.label).filter(Boolean))]
+    return (
+      <section className="wb-section wb-back wb-before" aria-labelledby="wb-back-title">
+        <p className="wb-before-kicker">Your turn</p>
+        <h2 id="wb-back-title">Letters for {them}, before you meet again</h2>
+        <p className="wb-quiet">{them} wrote for your time apart. Now write a few for {them} to open in the days before {formatLong(box.returnDate)}.</p>
+        {before.backReplies.length > 0 && (
+          <div className="wb-before-replies">
+            <p className="wb-before-replies-title">What I wrote back <span>goes in with your letters</span></p>
+            <p className="wb-before-replies-sub">Your {before.backReplies.length} {before.backReplies.length === 1 ? 'reply comes' : 'replies come'} along, each under the letter it answers, so {them} reads the whole conversation again.</p>
+            <ul>{answered.slice(0, 3).map((l) => <li key={l}>{l}</li>)}{answered.length > 3 && <li className="wb-before-more">and {answered.length - 3} more</li>}</ul>
+          </div>
+        )}
+        <p className="wb-before-replies-title wb-before-when-title">{them} opens them</p>
+        <ul className="wb-before-when">
+          {before.plan.occasions.map((o) => <li key={o.id}><b>{formatShort(o.date)}</b><span>{o.label}</span></li>)}
+        </ul>
+        <button type="button" className="wb-btn wb-btn--light" onClick={startBefore}>Start writing</button>
+        <p className="wb-quiet wb-small">$9.99 when you hand them over, the same as {them}’s letter box. Every word stays yours.</p>
+        {busyDraft && <p className="wb-error" role="alert">This phone is already making a letter box. Hand that one over first, then come back here.</p>}
+      </section>
+    )
+  }
   const start = () => {
     if (preview) return
     const d = getDraft()
@@ -568,6 +606,32 @@ export function WriteBack({ box, opened, preview = false }) {
       <h2 id="wb-back-title">Letters for {them}</h2>
       <p className="wb-quiet">{them} wrote these for your time apart. You can write some back, for {them} to open on the days you pick. Every word stays yours. Free to start.</p>
       <button type="button" className="wb-btn wb-btn--light" onClick={start}>Write letters for {them}</button>
+    </section>
+  )
+}
+
+const formatShort = (iso) => {
+  const [y, m, d] = String(iso).split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+}
+
+/** In a box written back before they meet: the replies that came along, each under the letter it answered. */
+export function BackReplies({ box }) {
+  const list = box.backReplies || []
+  if (!list.length) return null
+  const from = (box.fromName || '').trim()
+  return (
+    <section className="wb-section wb-backreplies" aria-labelledby="wb-backreplies-title">
+      <h2 id="wb-backreplies-title">What {from || 'they'} wrote back</h2>
+      <p className="wb-quiet">To your letters, while you were apart.</p>
+      <ol className="wb-backreplies-list">
+        {list.map((r, i) => (
+          <li key={i}>
+            <p className="wb-backreplies-on">On “{r.label}”</p>
+            <p className="wb-backreplies-body">{r.body}</p>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }

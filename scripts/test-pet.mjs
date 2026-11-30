@@ -1,6 +1,8 @@
 /* The pet's growth and keepsakes (src/utils/growingPet.js, docs/pet-rules.md). */
 import { petSchedule, petStage, petKeepsakes } from '../src/utils/growingPet.js'
 import { stingOf, stingExcerpt, withStarter } from '../src/utils/kindWords.js'
+import { beforeMeetDates, beforeMeetDraft, cleanBackReplies } from '../src/utils/beforeMeet.js'
+import { recipientView } from '../src/utils/boxModel.js'
 
 let failed = 0
 const eq = (name, got, want) => {
@@ -30,6 +32,17 @@ eq('the earliest one is the one shown', stingOf('Why did you go? You never said.
 eq('an early line keeps every word before it', stingExcerpt('I know you always tried.', stingOf('I know you always tried.')), { before: 'I know ', phrase: 'you always', after: ' tried.' })
 eq('a late line is cut at a word edge', stingExcerpt('It was a lovely long weekend by the lake, but you never called back that night', stingOf('It was a lovely long weekend by the lake, but you never called back that night')).before, '…long weekend by the lake, ')
 eq('a starter begins an empty reply, or a new line after one', [withStarter('', 'I remember it like this…'), withStarter('Hi.', 'Thank you for…')], ['I remember it like this ', 'Hi.\nThank you for '])
+
+// letters before we meet
+eq('the three days before they meet, only the ones still to come', [beforeMeetDates('2027-03-31', '2027-01-10').map((d) => d.date), beforeMeetDates('2027-03-31', '2027-03-28').map((d) => d.date), beforeMeetDates('2027-03-31', '2027-03-31')], [['2027-03-24', '2027-03-30', '2027-03-31'], ['2027-03-30', '2027-03-31'], []])
+const box = { fromName: 'Sam', toName: 'Emma', returnDate: '2027-03-31', profile: { bond: 'partner', leaver: 'recipient' } }
+const draft = beforeMeetDraft({ box, items: [{ id: 'a', label: 'Bikes on the Lakefront Trail' }], replies: [{ item_id: 'a', body: 'I remember it like this.', created_at: '2026-12-10T05:00:00Z' }], today: '2027-01-10' })
+eq('names and who is away are mirrored; the new box ends on the same day', [draft.phase1.fromName, draft.phase1.toName, draft.phase1.leaver, draft.phase1.relationship, draft.phase1.startDate, draft.phase1.endDate, draft.madeBack], ['Emma', 'Sam', 'me', 'A partner', '2027-01-10', '2027-03-31', 'before'])
+eq('the replies come along under the letter each answered', draft.backReplies, [{ label: 'Bikes on the Lakefront Trail', body: 'I remember it like this.', at: '2026-12-10T05:00:00Z' }])
+eq('no day to meet again, or it has passed: nothing to offer', [beforeMeetDraft({ box: { ...box, returnDate: null }, today: '2027-01-10' }), beforeMeetDraft({ box, today: '2027-04-01' })], [null, null])
+eq('replies are kept short and well-formed', cleanBackReplies([{ label: 'x', body: '  ' }, { label: 'y', body: 'b'.repeat(3000), at: 'z' }, 'junk']).map((r) => r.body.length), [2000])
+const view = recipientView({ ...draft, capsuleData: { 'o-week': { letter: 'One more week.' } } }, '2027-03-25')
+eq('the box written back carries its replies to the sender, and the letter opens on its day', [view.box.mode, view.box.backReplies.length, view.items.map((i) => [i.label, i.open])], ['before', 1, [['A week before we meet', true]]])
 
 console.log(failed ? `\n${failed} failed` : '\nall passed')
 process.exit(failed ? 1 : 0)

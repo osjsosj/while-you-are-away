@@ -4,7 +4,7 @@ import { getDraft } from '../utils/storage'
 import { recipientView, addDays } from '../utils/boxModel'
 import { useMediaUrl } from '../utils/media'
 import { daysBetween, formatLong, localISODate } from '../utils/diary'
-import { LetterSheet, Seal, Story, OurSky } from './Box'
+import { LetterSheet, Seal, Story, OurSky, BackReplies } from './Box'
 import { firstsOf } from '../utils/design/letterForm'
 import LetterApp from './box/LetterApp'
 import { storyLook, useStoryFonts } from '../components/storyLook'
@@ -111,7 +111,7 @@ export default function Preview() {
               if (tearReady && id === lastItem.id && ticketItem) { setOpenId(ticketItem.id); return }
               setOpenId(id); setOpened((s) => new Set(s).add(id))
             }}
-            story={<><OurSky ids={[...opened]} /><Story box={box} token="preview" today={day} /></>}
+            story={<><OurSky ids={[...opened]} /><Story box={box} token="preview" today={day} /><BackReplies box={box} /></>}
             footer={(
               <>
                 <p className="wb-note" style={{ marginTop: 32 }}>Letters you haven’t written yet stay in your draft and don’t go in the box. Sealed ones show only their name and the day they open.</p>

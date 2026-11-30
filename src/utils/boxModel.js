@@ -12,6 +12,7 @@ import { cleanPins } from './story.js'
 import { boxLook } from './design/boxLook.js'
 import { paperProfile } from './design/paperAtlas.js'
 import { cleanDeco, cleanLift } from './design/deco.js'
+import { cleanBackReplies } from './beforeMeet.js'
 
 export function addDays(iso, n) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -118,6 +119,8 @@ export function recipientView(draft, today) {
       // the pair's keys for the paper atlas: who they are to each other, why apart, how they travel, the season (docs/paper-atlas.md)
       profile: paperProfile(draft),
       timeline: (phase2.timeline || []).filter((t) => t && t.label).map((t) => ({ date: t.date || '', label: t.label, emoji: t.emoji || '' })),
+      // letters written back before they meet carry the replies, each under the letter it answered (docs/pet-rules.md)
+      ...(draft.madeBack === 'before' ? { mode: 'before', backReplies: cleanBackReplies(draft.backReplies) } : {}),
     },
     items: visible,
     film: filmOpen ? { photos: film.photos.map((p) => ({ id: p.id, caption: p.caption, photo: p.photo })), voice: film.voice } : null,
