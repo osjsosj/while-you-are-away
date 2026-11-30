@@ -11,6 +11,7 @@ import { normalizeDecor, activeDecor, stickersFor } from './decor.js'
 import { cleanPins } from './story.js'
 import { boxLook } from './design/boxLook.js'
 import { paperProfile } from './design/paperAtlas.js'
+import { cleanDeco } from './design/deco.js'
 
 export function addDays(iso, n) {
   const [y, m, d] = iso.split('-').map(Number)
@@ -73,6 +74,9 @@ export function recipientView(draft, today) {
     if (!open) return base
     const c = it.content || {}
     const out = { ...base, letter: c.letter || '', prompt: c.prompt || '', note: typeof c.note === 'string' ? c.note.slice(0, 240) : '' }
+    // the sender's own decorations, placed story-style in the editor
+    const deco = cleanDeco(c.deco)
+    if (deco.length) out.deco = deco
     for (const f of MEDIA_FIELDS) if (c[f]) out[f] = c[f]
     // pieces of their story the sender set beside this letter
     const pins = cleanPins(c.pins).filter((pin) => pin.text !== it.label) // a letter started from a moment already carries it as its title

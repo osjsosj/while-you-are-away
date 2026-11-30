@@ -3,6 +3,7 @@ import { paperProfile, seasonOf, moodOf, occasionOf } from '../src/utils/design/
 import { leaveWords, stampFor } from '../src/utils/diary.js'
 import { letterForm } from '../src/utils/design/letterForm.js'
 import { withPlanFloor } from '../src/utils/plan.js'
+import { cleanDeco, MAX_DECO } from '../src/utils/design/deco.js'
 
 let failed = 0
 const eq = (name, got, want) => {
@@ -43,6 +44,17 @@ const thin = { neverSaid: [{ id: 'n0', label: 'Things I never said', hint: '' }]
 const floored = withPlanFloor(thin, 'partner')
 eq('a plan floor: generic labels go, three real topics each', [floored.neverSaid.length, floored.neverSaid.some((x) => x.label === 'Things I never said'), floored.anytime[0].label, floored.anytime.length], [3, false, 'Open when you miss the diner', 3])
 eq('a full plan is left alone', withPlanFloor({ neverSaid: [1, 2, 3].map((i) => ({ id: `n${i}`, label: `Mine ${i}` })), anytime: [1, 2, 3].map((i) => ({ id: `s${i}`, label: `Open when ${i}` })) }).neverSaid.map((x) => x.label), ['Mine 1', 'Mine 2', 'Mine 3'])
+
+eq('decorations: only kit pieces, the sender’s own photos and short text survive', cleanDeco([
+  { kind: 'piece', src: '/paper/stamp-plane.webp', x: 0.5, y: 0.2 },
+  { kind: 'piece', src: 'https://evil.example/x.png' },
+  { kind: 'photo', src: 'media:abc/2026-11/p.jpg' },
+  { kind: 'photo', src: 'javascript:alert(1)' },
+  { kind: 'text', text: '   bear,   the doors!  ', font: 'comic', color: 'neon' },
+  { kind: 'text', text: '' },
+  { kind: 'sticker', src: '/paper/stamp-plane.webp' },
+]).map((d) => `${d.kind}:${d.src || d.text}${d.font ? `:${d.font}:${d.color}` : ''}`), ['piece:/paper/stamp-plane.webp', 'photo:media:abc/2026-11/p.jpg', 'text:bear, the doors!:hand:ink'])
+eq('decorations: at most ten, sizes and positions kept in range', (() => { const d = cleanDeco(Array.from({ length: 14 }, () => ({ kind: 'piece', src: '/paper/tape-rose.webp', x: 3, y: -1, s: 9, r: 999 }))); return [d.length, d[0].x, d[0].y, d[0].s, d[0].r] })(), [MAX_DECO, 1, 0, 0.8, 180])
 
 console.log(failed ? `\n${failed} failed` : '\nall passed')
 process.exit(failed ? 1 : 0)

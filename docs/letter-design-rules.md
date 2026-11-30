@@ -138,6 +138,15 @@ From Hallmark's floor, Impeccable's craft floor and Taste Skill, as they apply t
 - Tracked capitals only on printed-ticket and postmark text, where they imitate real print.
 - Everything stays visible with reduced motion and with scripts slow to load.
 
+## 6b. The sender's own decorations (added 2026-11-29)
+
+Senders can decorate a letter story-style in the editor (Decorate): real paper pieces from the kit, their own words
+(three letterings, five inks, an optional label) and their own photos, dragged into place, resized and turned with one
+handle. The canvas draws the letter exactly as the recipient sees it (the recipient's own view, the same width), and
+decorations are stored in letter widths and pinned to the top or the bottom of the letter, so they land in the same
+place on any phone. At most ten per letter. The server keeps only kit pieces, the sender's own photos and short text
+(`cleanDeco` in `src/utils/design/deco.js`). No emoji in the tray: the kit is the vocabulary.
+
 ## 7. Type
 
 - Titles and bodies are always a book serif or the hand face, never a sans: the sender's words must not

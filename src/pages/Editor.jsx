@@ -15,17 +15,21 @@ import { useRecorder, fmtSeconds } from '../utils/useRecorder'
 import { STYLES, TICKETS, stickerId, stickerLabel, stickersFor } from '../utils/decor'
 import { buildSummary, isFilled } from '../utils/summary'
 import { cleanPins, draftWithStory, letterFromFinding, storyFindings, storyFromDraft, stickersToDraw } from '../utils/story'
-import { allItems, isWritten } from '../utils/boxModel'
+import { allItems, isWritten, recipientView } from '../utils/boxModel'
 import { explainLook } from '../utils/design/boxLook'
 import { drawSticker, PaymentRequiredError, SignInRequiredError } from '../utils/aiService'
 import { ChatInvite, FindingsPanel, PinList, StoryEntry } from '../components/StoryFinds'
 import { loadLocalChat } from '../utils/chat/local'
 import DesignWhy from '../components/DesignWhy'
+import LetterPaper from '../components/LetterPaper'
+import LetterDecorator from '../components/LetterDecorator'
 import { track } from '../utils/track'
 import { kitStamp } from '../utils/paperKit'
 import '../styles/editor.css'
 import './diary.css'
-import { letterForm } from '../utils/design/letterForm'
+import { letterForm, marginNotes, firstsOf } from '../utils/design/letterForm'
+import { sheetStyle } from '../utils/design/paperStyle'
+import { useStoryFonts } from '../components/storyLook'
 
 /* Step 4: write. The letter box is laid out the way it will open, section by section. */
 
@@ -425,6 +429,8 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
   }, [letter])
   const [note, setNote] = useState(content.note || '')
   const [noteOpen, setNoteOpen] = useState(!!content.note)
+  const [decorating, setDecorating] = useState(false)
+  const decoCount = Array.isArray(content.deco) ? content.deco.length : 0
 
   const typed = useDeferredValue(`${letter} ${note}`)
   const stuck = useMemo(() => {
@@ -485,6 +491,18 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
           autoFocus={!letter}
         />
         <MomentMedia value={{ photo: content.photo || null, video: content.video || null, voice: content.voice || null }} onChange={(v) => onChange(v)} />
+        <button type="button" className="we-decorate" onClick={() => setDecorating(true)}>
+          <span aria-hidden="true">✦</span> {decoCount ? `Decorated (${decoCount}). Change it` : 'Decorate this letter'}
+          <span className="we-decorate-sub">Stamps, tape, your own words and photos, wherever you like</span>
+        </button>
+        {decorating && (
+          <LetterDecorator
+            initial={content.deco || []}
+            preview={<DecoratePreview slot={slot} letter={letter} content={content} toName={toName} />}
+            onCancel={() => setDecorating(false)}
+            onDone={(deco) => { onChange({ deco }); setDecorating(false) }}
+          />
+        )}
 
         {noteOpen ? (
           <div className="we-note">
@@ -505,6 +523,27 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
           Saved as you type.
         </p>
       </article>
+    </div>
+  )
+}
+
+/** The letter exactly as it will arrive (the recipient's own view of this draft), under the decorations being placed. */
+function DecoratePreview({ slot, letter, content, toName }) {
+  const { box, item, items } = useMemo(() => {
+    const v = recipientView(getDraft(), '2999-12-31')
+    return { box: v.box, items: v.items, item: v.items.find((i) => i.id === slot.id) || { id: slot.id, section: slot.section, label: slot.label, opensOn: slot.opensOn, open: true } }
+  }, [slot])
+  useStoryFonts(box.look?.typeKey)
+  const photoUrl = useMediaUrl(content.photo || null)
+  const look = box.look || null
+  const paper = look?.paper || null
+  const live = { ...item, letter, pins: content.pins || item.pins || [] }
+  const form = letterForm(live, { fromName: box.fromName, toName: box.toName || toName, partDate: box.partDate, returnDate: box.returnDate, profile: box.profile, transport: box.decor?.ticket?.kind, nickname: look?.seal?.text, seal: look?.seal, stamps: look?.stamps, months: look?.pattern?.months })
+  const meta = live.section === 'before' ? `${live.stamp || ''} · ${live.date || ''}` : live.opensOn ? formatLong(live.opensOn) : SECTION_INFO[live.section]?.title || ''
+  return (
+    <div className={`wb-sheet wb-sheet--${box.decor?.style || 'night'}${paper ? ' wb-sheet--story' : ''} ld-sheet`} style={sheetStyle(paper)}>
+      <LetterPaper decor={box.decor} paper={paper} title={live.label} meta={meta} prompt={live.prompt} letter={letter} stickers={live.stickers || []} pins={live.pins} form={form}
+        notes={marginNotes(live, look?.facts || null, form, firstsOf(items))} photoUrl={photoUrl} fromName={box.fromName} signature={box.signature} note={content.note} textSizeControl={false} />
     </div>
   )
 }

@@ -87,7 +87,7 @@ async function keepsake(req, res) {
 /** Every letter open on `today`, photos signed, with the replies: the keepsake book's pages. */
 async function bookOf(draft, userId, today) {
   const data = recipientView(draft, today)
-  await signMedia(data.items.map((it) => [it, 'photo']), userId)
+  await signMedia([...data.items.map((it) => [it, 'photo']), ...data.items.flatMap((it) => (it.deco || []).filter((d) => d.kind === 'photo').map((d) => [d, 'src']))], userId)
   const { data: replies } = await db().from('box_replies').select('item_id, body, created_at').eq('box_user_id', userId).order('created_at', { ascending: true })
   return { box: data.box, items: data.items.filter((it) => it.open), replies: replies || [] }
 }
@@ -126,6 +126,7 @@ async function view(req, res, box) {
   // sign every media file the recipient may see (6 hours; the page refreshes them on each visit)
   const slots = [] // [object, field]
   for (const it of data.items) for (const f of ['photo', 'voice', 'video']) slots.push([it, f])
+  for (const it of data.items) for (const d of it.deco || []) if (d.kind === 'photo') slots.push([d, 'src'])
   if (data.film) {
     for (const p of data.film.photos) slots.push([p, 'photo'])
     slots.push([data.film, 'voice'])

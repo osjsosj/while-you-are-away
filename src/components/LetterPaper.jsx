@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Motif, Stamp, Postmark, TicketBanner } from './Decor'
 import FormHead from './LetterForms'
 import { kitStamp, kitTape, kitFlower } from '../utils/paperKit'
+import DecoLayer from './DecoLayer'
 import ErrorBoundary from './ErrorBoundary'
 import { paperVars } from '../utils/design/paperStyle'
 import '../styles/decor.css'
@@ -25,7 +26,7 @@ function paragraphs(text) {
 
 export default function LetterPaper({
   decor, title, titleId, meta, prompt, letter, photoUrl, videoUrl, voiceUrl, fromName,
-  signature, note, showPostmark = false, isTicket = false, textSizeControl = true, celebrate = false, stickers = [], pins = [], paper = null, form = null, notes = [],
+  signature, note, showPostmark = false, isTicket = false, textSizeControl = true, celebrate = false, stickers = [], pins = [], paper = null, form = null, notes = [], deco = [],
 }) {
   const d = decor || { style: 'night', motifs: [], postmark: null, ticket: null, tape: true }
   const [size, setSize] = useState(readSize)
@@ -134,6 +135,7 @@ export default function LetterPaper({
           </span>
         </button>
       )}
+      <DecoLayer items={deco} />
     </div>
   )
 }

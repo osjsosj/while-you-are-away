@@ -380,6 +380,7 @@ function LetterSheetBody({ item, replies, toName, fromName, profile = null, focu
           prompt={item.prompt}
           letter={item.letter}
           stickers={item.stickers || []}
+          deco={item.deco || []}
           pins={item.pins || []}
           form={form}
           notes={notes}
