@@ -59,6 +59,34 @@ export function normalizePlan(raw = {}) {
   }
 }
 
+// starting topics by who they are to each other, used only when the guide gave fewer than three (the sender can rename any)
+const NEVER_SAID = {
+  partner: ['The first time I knew', 'What I never thanked you for', 'Something I’m sorry for', 'What I’m proud of you for'],
+  family: ['What I never thanked you for', 'A day with you I still think about', 'Something I’m sorry for', 'What I’m proud of you for'],
+  friend: ['How we became friends', 'What I never thanked you for', 'The time you showed up for me', 'What I’m proud of you for'],
+}
+const ANYTIME = ['Open when you can’t sleep', 'Open when you miss me', 'Open when you had a hard day', 'Open when you have good news']
+const GENERIC = new Set(['things i never said', 'open when', 'open when…', 'open when...', 'special days', 'letters', 'letter'])
+
+/**
+ * The guide's plan with a floor under it: labels that are only a section's name are dropped, and if fewer than three
+ * topics are left in "Things I never said" or "Open when…", starting topics fitted to the relationship fill the rest.
+ * bond: 'partner' | 'family' | 'friend'.
+ */
+export function withPlanFloor(plan, bond = 'friend') {
+  const keep = (list) => list.filter((x) => !GENERIC.has(String(x.label).trim().toLowerCase()))
+  const fill = (list, ideas, prefix) => {
+    const out = keep(list)
+    const have = new Set(out.map((x) => x.label.toLowerCase()))
+    for (const label of ideas) {
+      if (out.length >= 3) break
+      if (!have.has(label.toLowerCase())) out.push({ id: `${prefix}${out.length}`, label, hint: '' })
+    }
+    return out
+  }
+  return { ...plan, neverSaid: fill(plan.neverSaid, NEVER_SAID[bond] || NEVER_SAID.friend, 'n'), anytime: fill(plan.anytime, ANYTIME, 's') }
+}
+
 /** The draft's plan, or one rebuilt from an older draft's answers. */
 export function getPlan(draft = {}) {
   if (draft.plan) return normalizePlan(draft.plan)

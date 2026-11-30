@@ -38,6 +38,7 @@ export function buildSummary(d) {
   lines.push(film.photos.length
     ? `First-night film (plays before any letter): ${film.photos.length} photos${film.voice ? ' with a voice note' : ', no voice note yet'}. Lines: ${film.photos.map((p) => p.caption || '(none)').join(' / ').slice(0, 400)}`
     : 'First-night film (photos + a voice note that play the first time they open the box): not started.')
+  lines.push(d.signature?.d ? 'Signature: drawn (it ends every letter).' : 'Signature: not drawn yet.')
   const diary = Array.isArray(d.diary) ? d.diary : []
   if (diary.length) {
     lines.push('')

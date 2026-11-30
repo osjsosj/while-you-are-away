@@ -2,6 +2,7 @@
 import { paperProfile, seasonOf, moodOf, occasionOf } from '../src/utils/design/paperAtlas.js'
 import { leaveWords, stampFor } from '../src/utils/diary.js'
 import { letterForm } from '../src/utils/design/letterForm.js'
+import { withPlanFloor } from '../src/utils/plan.js'
 
 let failed = 0
 const eq = (name, got, want) => {
@@ -37,6 +38,11 @@ const box = (leaver) => ({ fromName: 'Sam', toName: 'Emma', partDate: '2026-09-0
 eq('the ticket is the leaver’s: the sender’s own', (({ passenger, forName, from }) => ({ passenger, forName, from }))(letterForm({ id: 't0', section: 'tonight' }, box('sender')).head), { passenger: 'Sam', forName: 'Emma', from: undefined })
 eq('the ticket is the leaver’s: the recipient’s', (({ passenger, forName, from }) => ({ passenger, forName, from }))(letterForm({ id: 't0', section: 'tonight' }, box('recipient')).head), { passenger: 'Emma', forName: undefined, from: 'Sam' })
 eq('a diary page says who left', letterForm({ id: 'd:1', section: 'before', writtenOn: '2026-08-29' }, box('sender')).head.before, '3 days before I left')
+
+const thin = { neverSaid: [{ id: 'n0', label: 'Things I never said', hint: '' }], anytime: [{ id: 's0', label: 'Open when you miss the diner', hint: '' }] }
+const floored = withPlanFloor(thin, 'partner')
+eq('a plan floor: generic labels go, three real topics each', [floored.neverSaid.length, floored.neverSaid.some((x) => x.label === 'Things I never said'), floored.anytime[0].label, floored.anytime.length], [3, false, 'Open when you miss the diner', 3])
+eq('a full plan is left alone', withPlanFloor({ neverSaid: [1, 2, 3].map((i) => ({ id: `n${i}`, label: `Mine ${i}` })), anytime: [1, 2, 3].map((i) => ({ id: `s${i}`, label: `Open when ${i}` })) }).neverSaid.map((x) => x.label), ['Mine 1', 'Mine 2', 'Mine 3'])
 
 console.log(failed ? `\n${failed} failed` : '\nall passed')
 process.exit(failed ? 1 : 0)

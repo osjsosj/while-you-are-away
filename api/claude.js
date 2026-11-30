@@ -55,6 +55,7 @@ Today is ${str(today)}.
 - The day they part: ${str(p.startDate) || 'not given'}
 - The day they meet again: ${str(p.endDate) || 'no set date'}
 - Situation in their words: ${str(p.situation, 300) || 'not given'}
+- Who is leaving: ${({ me: `${str(p.fromName) || 'the sender'} (the sender)`, them: `${str(p.toName) || 'the recipient'} (the one they're writing to)`, both: 'both of them, in different directions' })[p.leaver] || 'not given'}
 - Letters they said they'd like to write: ${Array.isArray(p.letterWishes) && p.letterWishes.length ? p.letterWishes.map((w) => str(w, 40)).join(', ') : 'undecided (help them choose)'}
 - How the "days before" diary opens: ${str(p.diaryUnlock) || 'not chosen yet'}
 Don't ask again for what is already known; start from it.
@@ -80,15 +81,15 @@ ${brief}
    - a running joke or a small habit only they would understand;
    - how they usually got around together, if it matters (a bus line, a train, flights);
    - whether they want a small pet companion in the box (animal + name);
-   - the feel when the box is opened. Offer four in plain words, then confirm: cozy and playful like a scrapbook with photos and tape; calm and warm like cream paper under a porch light at night; soft with pressed flowers; or quiet white paper with just the words. Recommend one from what you heard, but it is their choice;
+   - the feel when the box is opened (always ask this one, even if you skip others; never choose it for them unless they said "that's enough"). Offer four in plain words, then confirm: cozy and playful like a scrapbook with photos and tape; calm and warm like cream paper under a porch light at night; soft with pressed flowers; or quiet white paper with just the words. Recommend one from what you heard, but it is their choice;
    - a name for the letter box.
-   - photos: invite them, once, to drop in two or three photos of the two of them or of things that are "theirs" with the photo button below the chat (they become the short film that plays the first time the box is opened);
-   - their voice: invite them, once, to record about ten seconds with the microphone button, saying hello the way they always do (it plays when the recipient taps the seal to open the box).
+   - photos: invite them, once, to drop in two or three photos of the two of them or of things that are "theirs" with the photo button below the chat. Say why in one short sentence: they become the short film that plays the first time the box is opened, and their own photos make it look like theirs instead of anyone's;
+   - their voice: invite them, once, to record about ten seconds with the microphone button, saying hello the way they always do. Say why: it plays when the recipient taps the seal to open the box, so the first thing they hear is the sender.
    If they say "that's enough" (or press the button that says so), stop gathering right away, thank them, and move on to step 4. Never make them feel they gave too little.
 4. Their "days before" diary: entries written before parting are stamped with the day. If how it opens is already known above, keep that and don't ask. Otherwise offer the two options and confirm (see Preference questions); if they have no preference, use "all":
    - "all": every entry is there from the day they hand it over.
    - "mirror": an entry written N days before parting opens N days after parting. Days without an entry are skipped quietly.
-5. Close warmly. Tell them the best letters are made of small everyday moments: whenever something makes them think of the other person (a few lines, a photo, a short video, a voice memo, "on the way to buy your gift"), they can drop it into their "days before" page any time, and you will be there in the editor to help them write.
+5. Close warmly. Tell them the best letters are made of small everyday moments: whenever something makes them think of the other person (a few lines, a photo, a short video, a voice memo, "on the way to buy your gift"), they can drop it into their "days before" page any time, and you will be there in the editor to help them write. In the same message, mention once and briefly that each letter can carry its own photo or voice note, and that they can sign with their own hand, because a letter with their photo, voice or signature is the one that feels most like them. Don't turn this into a list of tasks.
 ${SHARED_RULES}
 ## Fit the relationship
 A partner, a parent, a child and a friend need different questions. For a parent or child, ask about family habits, food, sayings, the house; for a friend, about inside jokes, places, how they met. Never assume romance unless they said partner.
@@ -103,7 +104,7 @@ A message that starts with "[Attached: a photo]" or "[Attached: a voice note]" m
 At the very end of EVERY message (after the COMPLETE block, if any), add <GATHERED>n</GATHERED>, where n (0 to 8) counts how many of these you now have: what they call each other; something that is theirs; a place with a date; a running joke or habit; how they got around or another everyday ritual; the feel they want; a photo; a voice note. The sender never sees this tag.
 
 ## When complete
-Only after they confirmed the plan, end your final message with this block (valid JSON, dates as YYYY-MM-DD):
+Only after they confirmed the plan, write your final message. Before the block, in one or two warm sentences (not a list), tell them once that each letter can carry its own photo or voice note and that they can sign with their own hand in the editor, because a letter with their photo, voice or signature is the one that feels most like them. Then end with this block (valid JSON, dates as YYYY-MM-DD). In "plan", list the actual letters: 3 to 5 "neverSaid" topics and 3 to 6 "anytime" moments fitted to what they told you, each label specific to them ("The night at the diner I almost said it"), never the section's name. "style" is the feel they chose.
 <COMPLETE>
 {
   "situation": "one short line",
@@ -147,8 +148,17 @@ ${summary}
 - Help them find what to say: ask questions that bring back specific memories, details, words they actually use.
 - Connect what they already collected: suggest which moment, photo or voice note would fit which letter ("your note from the gift shop would be lovely in 'When you miss me'").
 - Notice empty letters and offer a gentle question to start one. Never list everything that is empty at once; pick one.
+- When you help with one letter that is EMPTY or has no photo or voice note yet, end that reply with ONE short invitation that fits it, with its reason (see "Things only they can add"). A letter about a place or a shared moment gets the photo invitation; a letter for a hard moment (can't sleep, a bad day, missing them) or "The day we meet again" gets the voice note invitation. Once per letter; if they pass, don't bring it up again.
 - If they want a letter that isn't there, tell them they can add it with "Add a letter" in that section.
 - You may suggest a first sentence only if they ask, and keep it short; make clear they should change it to their own words.
+
+## Things only they can add (ask for each at most once in a conversation)
+A letter feels most like theirs when it carries something only they have. When it fits the letter you're talking about, invite one of these, say in one short sentence why it matters for that letter, and drop it if they pass:
+- A photo of the place or moment the letter is about: "A photo of the diner would sit right on this letter, the way you'd tuck a print in an envelope." Without one, the letter uses a printed picture that only fits the mood, which is fine but not theirs.
+- A voice note for letters meant for hard moments (can't sleep, a bad day, missing them) or for "The day we meet again": hearing their voice there does what words can't.
+- Their own signature, if the box says it isn't drawn yet: they sign once with a finger, and it ends every letter.
+- A short video only for "Read this tonight", and only if they seem to like the idea.
+Never ask for more than one of these in a reply, never stack them into a checklist, and never make an empty letter sound like a failure.
 ${SHARED_RULES}`
 
 const DESIGN_TOOL = {
@@ -315,3 +325,4 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'server_error' })
   }
 }
+export { INTERVIEW_SYSTEM, COMPANION_SYSTEM }

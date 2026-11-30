@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { getDraft, saveDraft } from '../utils/storage'
 import { isFilled } from '../utils/summary'
 import { runAIInterview, extractComplete, extractGathered, PaymentRequiredError, SignInRequiredError } from '../utils/aiService'
-import { normalizePlan, SCHEDULES, SECTION_INFO } from '../utils/plan'
+import { normalizePlan, SCHEDULES, SECTION_INFO, withPlanFloor } from '../utils/plan'
 import { storyBrief, storyFromDraft } from '../utils/story'
 import { normalizeUnlock, formatLong } from '../utils/diary'
 import { uploadMedia, NeedSignInError, useMediaUrl } from '../utils/media'
@@ -75,7 +75,8 @@ export default function AIInterview() {
       if (done) {
         const d = done.data || {}
         const prev = getDraft()
-        const p = normalizePlan(d.plan || {})
+        const bond = { 'A partner': 'partner', 'A parent': 'family', 'A child': 'family' }[prev.phase1?.relationship] || 'friend'
+        const p = withPlanFloor(normalizePlan(d.plan || {}), bond)
         // a letter for tonight already written in the first steps is never dropped by the plan
         if (isFilled(prev.capsuleData?.t0)) p.tonight = true
         saveDraft({
@@ -300,6 +301,7 @@ function PlanSummary({ plan, onContinue }) {
           </div>
         ))}
       </dl>
+      <p className="wf-note" style={{ margin: '14px 0 0', paddingTop: 12, borderTop: '1px solid var(--paper-line)' }}>Each letter can carry your own photo or a voice note, and you can sign them by hand. Those are the letters that feel most like you.</p>
       <button type="button" className="wf-btn wf-btn--ink wf-btn--block" style={{ marginTop: 16 }} onClick={onContinue}>Looks good, let’s name it</button>
     </div>
   )
