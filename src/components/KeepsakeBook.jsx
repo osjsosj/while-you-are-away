@@ -75,6 +75,7 @@ export default function KeepsakeBook({ box, items, replies = [], onClose }) {
               pins={it.pins || []}
               stickers={it.stickers || []}
               deco={it.deco || []}
+              lift={it.lift || []}
               form={form}
               notes={marginNotes(it, box.look?.facts || null, form, firsts)}
               photoUrl={it.photo?.url}

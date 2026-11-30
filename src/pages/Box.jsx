@@ -2,7 +2,7 @@ import { track } from '../utils/track'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getDraft, saveDraft } from '../utils/storage'
-import { localISODate, formatLong } from '../utils/diary'
+import { localISODate, formatLong, daysBetween } from '../utils/diary'
 import Dog from '../components/pets/Dog'
 import Cat from '../components/pets/Cat'
 import FilmPlayer from '../components/FilmPlayer'
@@ -153,6 +153,15 @@ export default function Box() {
   }
 
   const today = data.today || localISODate()
+  // the ticket's stub counts down to the return, and on that day it tears off to open the last letter
+  const lastItem = items.find((i) => i.section === 'last')
+  const ticketItem = items.find((i) => i.section === 'tonight' && i.open)
+  const homeIn = /^\d{4}-\d{2}-\d{2}$/.test(box.returnDate || '') ? daysBetween(today, box.returnDate) : null
+  const tearReady = homeIn !== null && homeIn <= 0 && !!lastItem?.open && !openSet.has(lastItem.id)
+  const stubFor = (it) => (it?.section !== 'tonight' || homeIn === null ? null : {
+    days: homeIn,
+    ready: tearReady,
+  })
   return (
     <div className="wb wb--app" style={box.accent ? { '--light': box.accent } : undefined}>
       <LetterApp
@@ -165,7 +174,11 @@ export default function Box() {
         offline={status === 'offline'}
         film={film}
         onFilm={film ? () => setPlaying(true) : null}
-        onOpen={(id) => { setOpenId(id); markOpened(id) }}
+        onOpen={(id) => {
+          // the day they meet again: the last letter opens by tearing the stub off the first one's ticket
+          if (tearReady && id === lastItem.id && ticketItem) { setOpenId(ticketItem.id); markOpened(ticketItem.id); return }
+          setOpenId(id); markOpened(id)
+        }}
         story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><WriteBack box={box} opened={opened.length} /></>}
       />
       <InstallHint token={token} />
@@ -182,7 +195,10 @@ export default function Box() {
       {bookOpen && <KeepsakeBook box={box} items={items.filter((i) => i.open)} replies={replies} onClose={() => setBookOpen(false)} />}
       {current && (
         <LetterSheet
+          key={current.id}
           item={current}
+          stub={stubFor(current)}
+          onTear={() => { setOpenId(lastItem.id); markOpened(lastItem.id) }}
           replies={replies.filter((r) => r.item_id === current.id)}
           toName={box.toName}
           fromName={box.fromName}
@@ -320,7 +336,7 @@ export function LetterSheet({ art = 'flat', ...props }) {
   )
 }
 
-function LetterSheetBody({ item, replies, toName, fromName, profile = null, focusReply = false, signature = null, decor = null, paper = null, look = null, partDate = null, returnDate = null, firsts = {}, showPostmark = false, onClose, onReply, preview = false }) {
+function LetterSheetBody({ item, replies, toName, fromName, stub = null, onTear, profile = null, focusReply = false, signature = null, decor = null, paper = null, look = null, partDate = null, returnDate = null, firsts = {}, showPostmark = false, onClose, onReply, preview = false }) {
   const [text, setText] = useState('')
   // "Write back" from the letter's ending: go straight to the reply box
   useEffect(() => {
@@ -381,6 +397,8 @@ function LetterSheetBody({ item, replies, toName, fromName, profile = null, focu
           letter={item.letter}
           stickers={item.stickers || []}
           deco={item.deco || []}
+          lift={item.lift || []}
+          stub={stub && { ...stub, onTear }}
           pins={item.pins || []}
           form={form}
           notes={notes}

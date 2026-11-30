@@ -78,7 +78,7 @@ export const DOCS = {
         'Each processes data only to provide its part of the service to us.',
       ]],
       ['Cookies, tracking and “Do Not Track”', [
-        'We don’t use advertising trackers, and we don’t let other parties collect information about your activity across other websites. We run our own simple usage counts, stored in our own database and not shared with an analytics or advertising company. We use your browser’s local storage for your draft, for the recipient’s offline view, and for the random visitor ID behind those counts.',
+        'We don’t use advertising trackers, and we don’t let other parties collect information about your activity across other websites. We run our own simple usage counts, stored in our own database and not shared with an analytics or advertising company. When you decorate a letter, we also keep the design choices on their own: which paper pieces, letterings and colors you used and where they sit, with none of your words or photos and no name or email. We use them to make our designs and design suggestions better, including to train tools that suggest designs. We use your browser’s local storage for your draft, for the recipient’s offline view, and for the random visitor ID behind those counts.',
         'If your browser sends a “Do Not Track” or Global Privacy Control signal, we turn the usage counts off for you. Recipients opening a letter box are counted only as “a box was opened” or “a reply was sent”, with no visitor ID. Payments and refunds are recorded by our server from Stripe’s notifications.',
       ]],
       ['How long we keep it', [

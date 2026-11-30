@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Stamp, Postmark } from './Decor'
 import { Seal } from './StoryArt'
 
@@ -8,7 +9,7 @@ import { Seal } from './StoryArt'
  * of their numbers, a seal. Empty facts leave their slot out.
  */
 
-export default function FormHead({ form, meta, photoUrl = null, hasOwnPhoto = false, signature = null }) {
+export default function FormHead({ form, meta, photoUrl = null, hasOwnPhoto = false, signature = null, stub = null }) {
   const h = form.head || {}
   // a printed atlas photo only fills an empty place: a photo the sender added always wins (docs/paper-atlas.md)
   const print = hasOwnPhoto ? null : form.photo
@@ -32,6 +33,7 @@ export default function FormHead({ form, meta, photoUrl = null, hasOwnPhoto = fa
     case 'ticket':
       return (
         <>
+        {h.returns && stub?.ready && <p className="lpf-tear-note">Today’s the day. Tear off the stub to open the last letter.</p>}
         <div className={`lpf-ticket${h.kind ? ` lpf-ticket--${h.kind}` : ''}${h.wide ? ' lpf-ticket--wide' : ''}`} role="group" aria-label={h.name} style={h.color ? { '--lpf-tk': h.color } : undefined}>
           <p className="lpf-ticket-name">{h.name}</p>
           <dl className="lpf-ticket-main">
@@ -42,7 +44,7 @@ export default function FormHead({ form, meta, photoUrl = null, hasOwnPhoto = fa
             {h.returns && <div><dt>Returns</dt><dd>{h.returns}</dd></div>}
             {h.place && <div className="lpf-ticket-wide"><dt>The last goodbye</dt><dd>{h.place}</dd></div>}
           </dl>
-          <div className="lpf-ticket-stub" aria-hidden="true"><span>{h.returns ? 'Return' : 'One way'}</span></div>
+          <TicketStub returns={!!h.returns} stub={stub} />
         </div>
         {/* the view from the seat they'll be in tonight, a printed photo tucked under the ticket */}
         {print && <figure className="lpf-print lpf-print--window" aria-hidden="true"><img src={print} alt="" loading="lazy" /></figure>}
@@ -143,5 +145,35 @@ function Signed({ signature, name }) {
     <svg className="lpf-signed" viewBox="0 0 400 150" role="img" aria-label={name}>
       <path d={signature.d} />
     </svg>
+  )
+}
+
+/**
+ * The ticket's stub. On the recipient's own letter (`stub` from Box) it counts the days to the return, and on the day
+ * they meet again it tears off to open the last letter. Elsewhere (the editor, the keepsake book) it's printed paper.
+ */
+function TicketStub({ returns, stub }) {
+  const [torn, setTorn] = useState(false)
+  if (!returns || !stub) return <div className="lpf-ticket-stub" aria-hidden="true"><span>{returns ? 'Return' : 'One way'}</span></div>
+  if (stub.ready) {
+    const tear = () => {
+      if (torn) return
+      setTorn(true)
+      try { navigator.vibrate?.(18) } catch { /* not every phone */ }
+      const still = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+      setTimeout(() => stub.onTear?.(), still ? 0 : 620)
+    }
+    return (
+      <button type="button" className={`lpf-ticket-stub lpf-stub-tear${torn ? ' is-torn' : ''}`} onClick={tear} aria-label="Tear off the stub to open the last letter">
+        <span aria-hidden="true">Tear here</span>
+      </button>
+    )
+  }
+  if (stub.days <= 0) return <div className="lpf-ticket-stub lpf-stub-used" aria-hidden="true"><span>Home</span></div>
+  return (
+    <div className="lpf-ticket-stub lpf-stub-count" role="img" aria-label={`${stub.days} ${stub.days === 1 ? 'day' : 'days'} to go`}>
+      <b style={stub.days >= 1000 ? { fontSize: 16 } : undefined}>{stub.days}</b>
+      <span>{stub.days === 1 ? 'day to go' : 'days to go'}</span>
+    </div>
   )
 }

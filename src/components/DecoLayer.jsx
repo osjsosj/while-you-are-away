@@ -1,4 +1,5 @@
-import { FONTS, COLORS, decoStyle } from '../utils/design/deco'
+import { useEffect } from 'react'
+import { FONTS, COLORS, decoStyle, hasHangul, loadKoreanFaces } from '../utils/design/deco'
 import { useMediaUrl } from '../utils/media'
 
 /*
@@ -31,6 +32,8 @@ function DecoPhoto({ src, s }) {
 
 /** The read-only layer on a letter. */
 export default function DecoLayer({ items }) {
+  const korean = !!items?.some((d) => d.kind === 'text' && hasHangul(d.text))
+  useEffect(() => { if (korean) loadKoreanFaces() }, [korean])
   if (!items?.length) return null
   return (
     <div className="dl-layer" aria-hidden="true">

@@ -119,6 +119,11 @@ export async function migrateDraftMedia(draft) {
         changed = true
       }
     }
+    // photos placed on the letter (LetterDecorator) while saving wasn't possible
+    if (Array.isArray(copy.deco) && copy.deco.some((dd) => dd?.kind === 'photo' && isDataUrl(dd.src))) {
+      copy.deco = await Promise.all(copy.deco.map(async (dd) => (dd?.kind === 'photo' && isDataUrl(dd.src) ? { ...dd, src: await uploadMedia(await dataUrlToBlob(dd.src)) } : dd)))
+      changed = true
+    }
     next[id] = copy
   }
   return changed ? { capsuleData: next } : null

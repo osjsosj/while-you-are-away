@@ -3,7 +3,7 @@ import { paperProfile, seasonOf, moodOf, occasionOf } from '../src/utils/design/
 import { leaveWords, stampFor } from '../src/utils/diary.js'
 import { letterForm } from '../src/utils/design/letterForm.js'
 import { withPlanFloor } from '../src/utils/plan.js'
-import { cleanDeco, MAX_DECO } from '../src/utils/design/deco.js'
+import { cleanDeco, cleanLift, liftCss, hasHangul, designRecord, cleanDesign, MAX_DECO } from '../src/utils/design/deco.js'
 
 let failed = 0
 const eq = (name, got, want) => {
@@ -54,7 +54,14 @@ eq('decorations: only kit pieces, the sender’s own photos and short text survi
   { kind: 'text', text: '' },
   { kind: 'sticker', src: '/paper/stamp-plane.webp' },
 ]).map((d) => `${d.kind}:${d.src || d.text}${d.font ? `:${d.font}:${d.color}` : ''}`), ['piece:/paper/stamp-plane.webp', 'photo:media:abc/2026-11/p.jpg', 'text:bear, the doors!:hand:ink'])
-eq('decorations: at most ten, sizes and positions kept in range', (() => { const d = cleanDeco(Array.from({ length: 14 }, () => ({ kind: 'piece', src: '/paper/tape-rose.webp', x: 3, y: -1, s: 9, r: 999 }))); return [d.length, d[0].x, d[0].y, d[0].s, d[0].r] })(), [MAX_DECO, 1, 0, 0.8, 180])
+eq('decorations: at most '+MAX_DECO+', sizes and positions kept in range', (() => { const d = cleanDeco(Array.from({ length: 14 }, () => ({ kind: 'piece', src: '/paper/tape-rose.webp', x: 3, y: -1, s: 9, r: 999 }))); return [d.length, d[0].x, d[0].y, d[0].s, d[0].r] })(), [MAX_DECO, 1, 0, 0.8, 180])
+
+eq('moved paper pieces: only kit paths, once each', cleanLift(['/paper/stamp-plane.webp', '/paper/stamp-plane.webp', 'https://x.test/a.png', '/paper/tape-rose.webp\"]{}']), ['/paper/stamp-plane.webp'])
+eq('moved paper pieces: hidden only inside their own letter, never the sender’s copy', liftCss('lp-a', ['/paper/flower-daisy.webp']), '.lp-a img[src="/paper/flower-daisy.webp"]:not(.dl-piece){visibility:hidden}')
+eq('Korean words are told apart for the Korean faces', [hasHangul('곰아 문!'), hasHangul('bear, the doors!'), hasHangul('ㅋㅋ')], [true, false, true])
+
+eq('design record: no words, no photo, no stray fields; only kit pieces', (() => { const r = designRecord([{ kind: 'text', text: 'bear, the doors!', x: 0.3, y: 0.5, s: 0.08, r: 4 }, { kind: 'photo', src: 'media:u/p.jpg', x: 0.5, y: 0.9, s: 0.4, r: -3 }], ['/paper/flower-baby.webp'], { form: 'ticket', paper: 'flowers', section: 'tonight', bond: 'partner', name: 'Emma' }); const j = JSON.stringify(r); return [j.includes('bear'), j.includes('media:'), j.includes('Emma'), r.items[0].n, r.lift[0]] })(), [false, false, false, 16, 'flower-baby'])
+eq('design record: the server drops anything not in its shape', JSON.stringify(cleanDesign({ items: [{ k: 'text', text: 'secret', n: 6 }, { k: 'piece', p: '../evil' }], lift: ['x'], form: 'Ticket!' })), JSON.stringify({ v: 1, items: [{ k: 'text', x: 0.5, y: 0.3, at: 't', s: 0.075, r: 0, f: 'hand', c: 'ink', b: 'none', n: 6, ko: 0 }], lift: [], form: null, paper: null, section: null, bond: null, slot: null }))
 
 console.log(failed ? `\n${failed} failed` : '\nall passed')
 process.exit(failed ? 1 : 0)

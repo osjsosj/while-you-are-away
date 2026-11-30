@@ -144,8 +144,22 @@ Senders can decorate a letter story-style in the editor (Decorate): real paper p
 (three letterings, five inks, an optional label) and their own photos, dragged into place, resized and turned with one
 handle. The canvas draws the letter exactly as the recipient sees it (the recipient's own view, the same width), and
 decorations are stored in letter widths and pinned to the top or the bottom of the letter, so they land in the same
-place on any phone. At most ten per letter. The server keeps only kit pieces, the sender's own photos and short text
+place on any phone. At most twelve per letter. The server keeps only kit pieces, the sender's own photos and short text
 (`cleanDeco` in `src/utils/design/deco.js`). No emoji in the tray: the kit is the vocabulary.
+
+- The paper's own pieces (its stamp, tape, pressed flower) can be dragged too: they're hidden where the design put them
+  (`lift`, kit paths only) and placed again as decorations. Removing one removes it from the letter.
+- Korean words fall through to a Korean face of the same kind (Nanum Pen Script for the hand, Gowun Batang for the
+  serif, Gowun Dodum for the clean), loaded only when a decoration has Korean in it.
+- A photo that can't be saved yet (signed out, or saving is down) is kept as a small copy in the draft and moved to the
+  account later (`migrateDraftMedia`).
+- Each Done keeps the design choices alone, no words or photos (docs/design-data.md).
+
+## 6c. The ticket's stub (added 2026-11-29)
+
+On the recipient's own letter the stub counts the days to the return ("56 days to go"). On the day they meet again it
+reads "Tear here": tapping the last letter in the path opens the ticket first, and tearing the stub opens the last
+letter. In the editor and the keepsake book the stub stays printed paper ("Return" / "One way").
 
 ## 7. Type
 

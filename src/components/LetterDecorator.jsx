@@ -1,20 +1,32 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { DecoFace } from './DecoLayer'
-import { PIECES, FONTS, COLORS, SIZE, MAX_DECO, cleanDeco, decoStyle } from '../utils/design/deco'
+import { PIECES, FONTS, COLORS, SIZE, MAX_DECO, cleanDeco, cleanLift, liftCss, isKitPiece, decoStyle, hasHangul, loadKoreanFaces } from '../utils/design/deco'
 import { uploadMedia, compressImageBlob, NeedSignInError } from '../utils/media'
 
 /*
  * Decorate a letter, story-style (docs/letter-design-rules.md): place real paper pieces, your own words and your own
  * photos on the letter. Drag to move; the round handle resizes and turns; tap the paper to let go.
+ * The paper's own pieces (its stamp, tape, pressed flower) can be picked up and moved too: they're hidden where the
+ * design put them (`lift`) and placed again as decorations.
  * `preview` is the letter itself (LetterPaper), drawn underneath; decorations are kept relative to its width.
  */
 
 const uid = () => `d${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
+// the paper's own kit pieces in a letter (not the sender's copies, not hidden ones)
+const ownPieces = (lp) => [...lp.querySelectorAll('img')].filter((x) => !x.closest('.ld-layer') && !x.classList.contains('dl-piece') && isKitPiece(x.getAttribute('src')) && getComputedStyle(x).visibility !== 'hidden')
+// how far a piece is turned on the page, from its transform
+function tiltOf(el) {
+  const m = getComputedStyle(el).transform.match(/matrix\(([^)]+)\)/)
+  if (!m) return 0
+  const [a, b] = m[1].split(',').map(Number)
+  return Math.round((Math.atan2(b, a) * 180) / Math.PI)
+}
 
-export default function LetterDecorator({ initial = [], preview, onDone, onCancel }) {
+export default function LetterDecorator({ initial = [], initialLift = [], preview, onDone, onCancel }) {
   const [items, setItems] = useState(() => cleanDeco(initial))
+  const [lift, setLift] = useState(() => cleanLift(initialLift))
   const [sel, setSel] = useState(null)
   const [tray, setTray] = useState(null) // null | 'pieces' | 'text'
   const [draft, setDraft] = useState({ text: '', font: 'hand', color: 'ink', bg: 'none', editing: null })
@@ -25,7 +37,14 @@ export default function LetterDecorator({ initial = [], preview, onDone, onCance
 
   // the editing layer lives inside the letter itself, exactly where the recipient's layer will be: nothing to measure
   const [lpEl, setLpEl] = useState(null)
-  useLayoutEffect(() => { setLpEl(paper.current?.querySelector('.lp') || null) }, [])
+  useLayoutEffect(() => {
+    const lp = paper.current?.querySelector('.lp') || null
+    setLpEl(lp)
+    if (lp && ownPieces(lp).length) setNote('The stamps and tape already on the letter move too. Drag one.')
+  }, [])
+  // Korean words get a Korean hand (or myeongjo, or gothic), loaded only when there are some
+  const korean = hasHangul(draft.text) || items.some((d) => d.kind === 'text' && hasHangul(d.text))
+  useEffect(() => { if (korean) loadKoreanFaces() }, [korean])
 
   useEffect(() => {
     const prev = document.body.style.overflow
@@ -59,18 +78,49 @@ export default function LetterDecorator({ initial = [], preview, onDone, onCance
 
   const addPhoto = async (file) => {
     if (!file) return
+    if (!file.type?.startsWith('image/')) { setNote('That isn’t a photo. Pick an image.'); return }
     setNote('Adding your photo…')
     try {
       const src = await uploadMedia(file)
       place({ kind: 'photo', src })
     } catch (err) {
-      if (err instanceof NeedSignInError) {
-        // not signed in yet: keep a small copy in the draft; it moves to your account when you sign in
+      // signed out, or saving is down for a moment: keep a small copy in the draft instead of losing the photo.
+      // It moves to your account the next time you're signed in and saving works (migrateDraftMedia).
+      try {
         const blob = await compressImageBlob(file, 900, 0.8)
-        const src = await new Promise((res) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob) })
+        if (!/^image\/(jpeg|png|webp)$/.test(blob.type)) throw err
+        const src = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(blob) })
         place({ kind: 'photo', src })
-      } else setNote(err.message || 'That photo couldn’t be added. Try another.')
+      } catch {
+        setNote(err instanceof NeedSignInError || !err?.message ? 'That photo couldn’t be added. Try another.' : err.message)
+      }
     }
+  }
+
+  // pick up one of the paper's own pieces: every copy of it becomes a decoration where it sat, and the drag goes on
+  const liftPiece = (e) => {
+    const el = e.target
+    const lp = paper.current?.querySelector('.lp')
+    if (!lp || el.tagName !== 'IMG' || el.closest('.ld-layer') || !isKitPiece(el.getAttribute('src'))) return false
+    const src = el.getAttribute('src')
+    const copies = ownPieces(lp).filter((x) => x.getAttribute('src') === src)
+    if (!copies.length) return false
+    if (items.length + copies.length > MAX_DECO) { setNote(`That’s ${MAX_DECO}, the most one letter can hold. Remove one to move this.`); return true }
+    const r = lp.getBoundingClientRect()
+    const made = copies.map((x, i) => {
+      const b = x.getBoundingClientRect()
+      const cy = b.top + b.height / 2 - r.top
+      const at = cy > r.height / 2 ? 'b' : 't'
+      return { id: `${uid()}${i}`, kind: 'piece', src, x: clamp((b.left + b.width / 2 - r.left) / r.width, 0.02, 0.98), at, y: (at === 't' ? cy : r.height - cy) / r.width, s: clamp((x.offsetWidth || b.width) / r.width, SIZE.piece[0], SIZE.piece[2]), r: tiltOf(x) }
+    })
+    const d = made[Math.max(0, copies.indexOf(el))]
+    setItems((list) => [...list, ...made])
+    setLift((l) => cleanLift([...l, src]))
+    setNote('')
+    setSel(d.id)
+    const cy = d.at === 'b' ? r.bottom - d.y * r.width : r.top + d.y * r.width
+    gesture.current = { id: d.id, mode: 'move', r, cx: r.left + d.x * r.width, cy, sx: e.clientX, sy: e.clientY, d0: d, dist0: 1, ang0: 0 }
+    return true
   }
 
   // drag to move; the handle resizes and turns (one finger, like a story)
@@ -110,11 +160,12 @@ export default function LetterDecorator({ initial = [], preview, onDone, onCance
       <header className="ld-top">
         <button type="button" className="ld-link" onClick={onCancel}>Cancel</button>
         <p className="ld-title">Decorate</p>
-        <button type="button" className="ld-done" onClick={() => onDone(cleanDeco(items))}>Done</button>
+        <button type="button" className="ld-done" onClick={() => onDone(cleanDeco(items), cleanLift(lift))}>Done</button>
       </header>
 
       <div className="ld-view" onPointerMove={move} onPointerUp={end} onPointerCancel={end}>
-        <div className="ld-paper" ref={paper} onPointerDown={() => setSel(null)}>
+        <div className="ld-paper" ref={paper} onPointerDown={(e) => { if (!liftPiece(e)) setSel(null) }}>
+          {lift.length > 0 && <style>{liftCss('ld-paper', lift)}</style>}
           {preview}
           {lpEl && createPortal(
           <div className="ld-layer">

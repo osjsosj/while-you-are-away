@@ -23,6 +23,8 @@ import { loadLocalChat } from '../utils/chat/local'
 import DesignWhy from '../components/DesignWhy'
 import LetterPaper from '../components/LetterPaper'
 import LetterDecorator from '../components/LetterDecorator'
+import { designRecord } from '../utils/design/deco'
+import { paperProfile } from '../utils/design/paperAtlas'
 import { track } from '../utils/track'
 import { kitStamp } from '../utils/paperKit'
 import '../styles/editor.css'
@@ -498,9 +500,10 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
         {decorating && (
           <LetterDecorator
             initial={content.deco || []}
+            initialLift={content.lift || []}
             preview={<DecoratePreview slot={slot} letter={letter} content={content} toName={toName} />}
             onCancel={() => setDecorating(false)}
-            onDone={(deco) => { onChange({ deco }); setDecorating(false) }}
+            onDone={(deco, lift) => { onChange({ deco, lift }); setDecorating(false); logDesign(slot, content, deco, lift) }}
           />
         )}
 
@@ -525,6 +528,17 @@ function LetterSheet({ slot, content, plan, toName, onChange, onPlan, onAsk, onC
       </article>
     </div>
   )
+}
+
+/** The design choices alone (no words, no photos) from decorating, kept to learn which designs people make. */
+function logDesign(slot, content, deco, lift) {
+  try {
+    const d = getDraft()
+    const p1 = d.phase1 || {}
+    const form = letterForm({ id: slot.id, section: slot.section, label: slot.label, opensOn: slot.opensOn, writtenOn: slot.writtenOn, pins: content.pins || [] }, { fromName: p1.fromName, toName: p1.toName, partDate: p1.startDate, returnDate: p1.endDate, transport: d.decor?.ticket?.kind })
+    const design = designRecord(deco, lift, { form: form?.form, paper: d.decor?.style, section: slot.section, bond: paperProfile(d).bond, slot: slot.id })
+    if (design) track('letter_decorated', { design })
+  } catch { /* the log must never get in the way of the letter */ }
 }
 
 /** The letter exactly as it will arrive (the recipient's own view of this draft), under the decorations being placed. */

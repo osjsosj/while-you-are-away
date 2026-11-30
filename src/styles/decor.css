@@ -397,3 +397,18 @@
 .dl-text--label { padding: .18em .5em; background: #FFFDF6; border-radius: .2em; box-shadow: 0 2px 6px -2px rgba(40, 28, 16, .35); }
 .dl-photo { display: block; padding: 4% 4% 14%; background: #FFFDF8; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .5); }
 .dl-photo img, .dl-photo-empty { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #EEE8DC; }
+
+/* The ticket's stub on the recipient's own letter: the days to the return, then torn off on the day they meet again */
+.lpf-stub-count { align-content: center; justify-items: center; gap: 8px; padding: 10px 0; }
+.lpf-stub-count b { font-size: 22px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--lpf-tk, var(--lp-accent)) 46%, #10131C); }
+.lp--night .lpf-stub-count b { color: #F0B341; }
+.lpf-stub-tear { margin: 0; padding: 0; border-top: 0; border-right: 0; border-bottom: 0; background: color-mix(in srgb, var(--lpf-tk, var(--lp-accent)) 14%, transparent); font: inherit; cursor: pointer; border-radius: 0 9px 9px 0; }
+.lpf-stub-tear:focus-visible { outline: 2px solid #F0B341; outline-offset: 2px; }
+.lp--form-ticket .lpf-ticket-stub.is-torn { animation: none; transform: translate(34px, 14px) rotate(16deg); opacity: 0; transition: transform 600ms cubic-bezier(.2, .7, .2, 1), opacity 600ms ease-in; }
+.lpf-stub-used span { opacity: .7; }
+.lpf-tear-note { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--lp-ink); }
+.lp--night .lpf-tear-note { color: #F6F3EA; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp--form-ticket .lpf-stub-tear:not(.is-torn) { animation: lpfTear 600ms cubic-bezier(.2, .7, .2, 1) 500ms both, lpfNudge 2.6s ease-in-out 1.4s infinite; }
+}
+@keyframes lpfNudge { 0%, 70%, 100% { transform: translateX(3px) rotate(1.2deg); } 80% { transform: translateX(7px) rotate(3deg); } 90% { transform: translateX(4px) rotate(1.6deg); } }

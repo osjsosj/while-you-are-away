@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { cleanDesign } from '../src/utils/design/deco.js'
 
 // Own client on purpose: _lib/server.js builds a Stripe client at import time, and tracking must not depend on it.
 let admin = null
@@ -24,6 +25,8 @@ const NAMES = new Set([
   'letters_written',
   // the letter for tonight, written in the first steps before signing in
   'first_letter',
+  // design choices from decorating a letter, with none of the words or photos (docs/design-data.md)
+  'letter_decorated',
 ])
 const PROP_KEYS = new Set(['where', 'step', 'kind'])
 const clip = (v, n = 60) => (typeof v === 'string' ? v.replace(/[^\w\-./:+ ]/g, '').slice(0, n) : null)
@@ -32,7 +35,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
   try {
     const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {})
-    if (raw.length > 2000) return res.status(413).end()
+    if (raw.length > 6000) return res.status(413).end()
     const b = typeof req.body === 'string' ? JSON.parse(req.body) : req.body || {}
     if (!NAMES.has(b.name)) return res.status(400).end()
 
@@ -42,6 +45,12 @@ export default async function handler(req, res) {
       const val = typeof v === 'number' ? v : clip(v)
       if (val !== null && val !== '') props[k] = val
     }
+    // the design record keeps its own strict shape (src/utils/design/deco.js); nothing else larger is ever kept
+    if (b.name === 'letter_decorated') {
+      const design = cleanDesign(b.props?.design)
+      if (!design) return res.status(204).end()
+      props.design = design
+    } else if (raw.length > 2000) return res.status(413).end()
     const path = clip(b.path, 80)
     const row = {
       name: b.name,

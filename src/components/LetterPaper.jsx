@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { Motif, Stamp, Postmark, TicketBanner } from './Decor'
 import FormHead from './LetterForms'
 import { kitStamp, kitTape, kitFlower } from '../utils/paperKit'
 import DecoLayer from './DecoLayer'
+import { liftCss } from '../utils/design/deco'
 import ErrorBoundary from './ErrorBoundary'
 import { paperVars } from '../utils/design/paperStyle'
 import '../styles/decor.css'
@@ -26,11 +27,12 @@ function paragraphs(text) {
 
 export default function LetterPaper({
   decor, title, titleId, meta, prompt, letter, photoUrl, videoUrl, voiceUrl, fromName,
-  signature, note, showPostmark = false, isTicket = false, textSizeControl = true, celebrate = false, stickers = [], pins = [], paper = null, form = null, notes = [], deco = [],
+  signature, note, showPostmark = false, isTicket = false, textSizeControl = true, celebrate = false, stickers = [], pins = [], paper = null, form = null, notes = [], deco = [], lift = [], stub = null,
 }) {
   const d = decor || { style: 'night', motifs: [], postmark: null, ticket: null, tape: true }
   const [size, setSize] = useState(readSize)
   const [unfolded, setUnfolded] = useState(false)
+  const scope = `lp-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const setTextSize = (n) => { setSize(n); try { localStorage.setItem('wya_text_size', String(n)) } catch { /* private mode */ } }
   const lead = d.motifs[0]?.id
   const f = form && form.form !== 'classic' ? form : null
@@ -59,7 +61,8 @@ export default function LetterPaper({
   )
 
   return (
-    <div className={`lp lp--${d.style} lp--${layout}${paper ? ` lp--story lp--lines-${paper.lines}` : ''}${f ? ` lp--form lp--form-${f.form}` : ''}`} style={{ '--lp-size': `${size}px`, ...paperVars(paper) }}>
+    <div className={`lp ${scope} lp--${d.style} lp--${layout}${paper ? ` lp--story lp--lines-${paper.lines}` : ''}${f ? ` lp--form lp--form-${f.form}` : ''}`} style={{ '--lp-size': `${size}px`, ...paperVars(paper) }}>
+      {lift.length > 0 && <style>{liftCss(scope, lift)}</style>}
       {form?.light && <span className="lp-light" aria-hidden="true" style={{ backgroundImage: `url(${form.light})` }} />}
       {celebrate && (
         <div className="lp-pop" aria-hidden="true">
@@ -82,7 +85,7 @@ export default function LetterPaper({
       </div>
       )}
 
-      {f && <ErrorBoundary name="letter head" fallback={null} resetKey={`${title}|${f.form}`}><FormHead form={f} meta={meta} photoUrl={f.form === 'postcard' ? photoUrl : null} hasOwnPhoto={!!photoUrl} signature={signature} /></ErrorBoundary>}
+      {f && <ErrorBoundary name="letter head" fallback={null} resetKey={`${title}|${f.form}`}><FormHead form={f} meta={meta} photoUrl={f.form === 'postcard' ? photoUrl : null} hasOwnPhoto={!!photoUrl} signature={signature} stub={stub} /></ErrorBoundary>}
       {isTicket && d.ticket && f?.form !== 'ticket' && <TicketBanner ticket={d.ticket} />}
 
       <h2 className={f?.form === 'envelope' ? 'lp-title lpf-sr' : 'lp-title'} id={titleId}>{title}</h2>

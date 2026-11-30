@@ -267,10 +267,12 @@
 .ld-sheet .lp { container-type: inline-size; }
 .ld-item { position: absolute; display: block; line-height: 0; pointer-events: auto; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .ld-item.is-sel { outline: 1.5px dashed rgba(240, 179, 65, .95); outline-offset: 6px; cursor: grabbing; }
-.ld-handle { position: absolute; right: -16px; top: -16px; width: 28px; height: 28px; border-radius: 50%; background: #F0B341; border: 3px solid #0B1124; touch-action: none; cursor: nwse-resize; }
+.ld-handle { position: absolute; right: -10px; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: #F0B341; border: 2px solid #0B1124; touch-action: none; cursor: nwse-resize; }
+.ld-handle::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; }
+.ld-paper .lp img:is([src*="/paper/stamp-"], [src*="/paper/tape-"], [src*="/paper/flower-"], [src*="/paper/seal-"], [src*="/paper/object-"]):not(.dl-piece) { pointer-events: auto; touch-action: none; cursor: grab; outline: 1.5px dashed rgba(240, 179, 65, .75); outline-offset: 3px; }
 .ld-note { position: fixed; left: 50%; bottom: 150px; z-index: 82; transform: translateX(-50%); max-width: min(92vw, 420px); margin: 0; padding: 8px 14px; border-radius: 10px; background: rgba(16, 25, 52, .95); font-size: 14px; text-align: center; }
 .ld-selbar { position: fixed; left: 50%; bottom: 96px; z-index: 82; display: flex; gap: 6px; transform: translateX(-50%); padding: 6px; border-radius: 999px; background: rgba(16, 25, 52, .96); box-shadow: 0 10px 30px -12px #000; }
-.ld-selbar button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #EEF0F5; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ld-selbar button { white-space: nowrap; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: #EEF0F5; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .ld-selbar .ld-del { color: #F29A84; }
 .ld-tools { position: fixed; left: 0; right: 0; bottom: 0; z-index: 81; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); background: linear-gradient(transparent, #0B1124 30%); }
 .ld-tools button { display: grid; justify-items: center; gap: 2px; min-height: 58px; padding: 8px 4px; border: 0; border-radius: 14px; background: #16204A; color: #EEF0F5; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
