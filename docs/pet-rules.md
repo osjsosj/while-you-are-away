@@ -24,7 +24,7 @@ they meet again. The time apart grew something.
 - It doesn't talk. It's a pet two people raise, not a mascot.
 - Keepsakes always point at something the two of them wrote.
 
-## What these letters changed (direction set 2026-11-29, sample 7 awaiting confirmation)
+## What these letters changed (sample 7 confirmed 2026-11-29)
 
 The owner's aim: show, as data, what changed because of the letters, the moments that make this box precious. Not a
 fixed list of categories: the AI reads the letters and replies together, understands what was going on, and finds the
@@ -52,5 +52,4 @@ advice, or words of its own put in their mouths. A misunderstanding is only name
 ## Still open (asked of the owner)
 
 - The art style (real, cartoon, anime), from the ChatGPT samples.
-- Sample 7, "What these letters changed", as above.
 - A native app: later, once the web version is used.
