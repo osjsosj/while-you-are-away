@@ -70,7 +70,8 @@ advice, or words of its own put in their mouths. A misunderstanding is only name
   (10 letters, 4 replies): about $0.007 and 3 seconds per read. It found a misunderstanding cleared up, a memory both
   kept and a thing said for the first time, and left out the sore line ("You always made us late though. Whatever.").
   Stored in `public.box_changed` (`supabase/changed.sql`, to run once in the Supabase SQL Editor); until that table
-  exists the section stays hidden. The privacy page says what is sent and kept.
+  exists the section stays hidden. The privacy page says what is sent and kept. The owner created the table on
+  2026-11-29 (checked: the live project answers for `box_changed`).
 
 ## Still open (asked of the owner)
 
