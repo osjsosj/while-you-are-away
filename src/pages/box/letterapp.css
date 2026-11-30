@@ -474,3 +474,8 @@
 .la-photo { position: relative; margin: 0 0 18px; border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: rgba(255, 255, 255, .04); }
 .la-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .la-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(5, 10, 25, .55)); pointer-events: none; }
+
+/* quiet progress under each part's title (docs/recipient-rules.md, rule 4) */
+.la-banner-bar { grid-column: 1 / -1; display: block; height: 4px; margin-top: 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.la-banner-bar i { display: block; height: 100%; border-radius: inherit; background: var(--light, #F0B341); transition: width 600ms cubic-bezier(.2, .8, .2, 1); }
+.la-unit--last .la-banner-bar { background: rgba(0, 0, 0, .1); }

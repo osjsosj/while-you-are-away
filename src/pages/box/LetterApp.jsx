@@ -182,6 +182,7 @@ function LettersView({ box, items, units, openSet, current, onOpen, today, look 
             <h2 id={`la-u-${u.id}`}>{u.title}</h2>
             <p>{u.sub}</p>
             <span className="la-banner-count">{u.nodes.filter((n) => openSet.has(n.item.id)).length} of {u.nodes.length} read</span>
+            <span className="la-banner-bar" aria-hidden="true"><i style={{ width: `${Math.round((u.nodes.filter((n) => openSet.has(n.item.id)).length / Math.max(1, u.nodes.length)) * 100)}%` }} /></span>
           </div>
           <ol className="la-path">
             {foldUnit(u, openSet, current, expanded).map((row) => {

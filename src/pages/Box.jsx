@@ -99,6 +99,10 @@ export default function Box() {
   const [playing, setPlaying] = useState(false)
   const [filmSeen, setFilmSeen] = useState(() => !!read(`wya_film_${token}`))
   const [bookOpen, setBookOpen] = useState(false)
+  // the letter opened for the first time just now, and the one whose ending is showing (docs/recipient-rules.md, rule 3)
+  const firstOpen = useRef(null)
+  const [doneId, setDoneId] = useState(null)
+  const [replyFocus, setReplyFocus] = useState(false)
 
   const reported = useRef(false)
   useEffect(() => {
@@ -142,6 +146,8 @@ export default function Box() {
 
   const markOpened = (id) => {
     if (openSet.has(id)) return
+    firstOpen.current = id
+    try { navigator.vibrate?.(12) } catch { /* not every phone */ }
     patch((d) => ({ ...d, opened: [...(d.opened || []), id] }))
     post({ action: 'open', itemId: id }).catch(() => {})
   }
@@ -163,6 +169,16 @@ export default function Box() {
         story={<><OurSky ids={opened} />{data.keepsake && <KeepIt box={box} onOpen={() => setBookOpen(true)} />}<Story box={box} token={token} today={today} /><WriteBack box={box} opened={opened.length} /></>}
       />
       <InstallHint token={token} />
+      {doneId && (
+        <LetterDone
+          item={items.find((i) => i.id === doneId)}
+          items={items}
+          opened={opened}
+          fromName={box.fromName}
+          onWrite={() => { const id = doneId; setDoneId(null); setReplyFocus(true); setOpenId(id) }}
+          onClose={() => setDoneId(null)}
+        />
+      )}
       {bookOpen && <KeepsakeBook box={box} items={items.filter((i) => i.open)} replies={replies} onClose={() => setBookOpen(false)} />}
       {current && (
         <LetterSheet
@@ -180,7 +196,8 @@ export default function Box() {
           profile={box.profile || null}
           firsts={firstsOf(items)}
           showPostmark={current.id === postmarkLetterId(items)}
-          onClose={() => setOpenId(null)}
+          onClose={() => { if (firstOpen.current === current.id) { firstOpen.current = null; setDoneId(current.id) } setOpenId(null); setReplyFocus(false) }}
+          focusReply={replyFocus}
           onReply={async (body) => {
             const { reply } = await post({ action: 'reply', itemId: current.id, body })
             patch((d) => ({ ...d, replies: [...(d.replies || []), reply] }))
@@ -188,6 +205,46 @@ export default function Box() {
           }}
         />
       )}
+    </div>
+  )
+}
+
+/**
+ * The ending of a letter opened for the first time (docs/recipient-rules.md, rule 3): what they read, a star added
+ * to their sky, how many so far, when the next one opens, and one next step. No streaks, no points.
+ */
+function LetterDone({ item, items, opened, fromName, onWrite, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  if (!item) return null
+  const n = new Set([...opened, item.id]).size
+  const next = items.filter((i) => !i.open && i.opensOn).sort((a, b) => a.opensOn.localeCompare(b.opensOn))[0]
+  const anytime = items.filter((i) => i.open && !opened.includes(i.id) && i.id !== item.id && (i.section === 'anytime' || i.section === 'never')).length
+  const from = fromName || 'them'
+  return (
+    <div className="wb-done-wrap" role="dialog" aria-modal="true" aria-labelledby="wb-done-title" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="wb-done">
+        <div className="wb-done-top">
+          <Mascot move="cheer" size={92} />
+          <div>
+            <p className="wb-done-kicker">Letter opened</p>
+            <h2 id="wb-done-title">{item.label}</h2>
+          </div>
+        </div>
+        <div className="wb-done-sky"><Constellation ids={[...new Set([...opened, item.id])]} /></div>
+        <p className="wb-done-count">{n === 1 ? 'Your first letter, and the first star in your sky.' : `${n} letters opened. One more star in your sky.`}</p>
+        <p className="wb-done-next">
+          {next ? <>The next one, <b>{next.label}</b>, opens {formatLong(next.opensOn)}.</> : 'Every dated letter is open now.'}
+          {anytime > 0 && ` ${anytime === 1 ? 'One letter' : `${anytime} letters`} you can open any time ${anytime === 1 ? 'is' : 'are'} still waiting.`}
+        </p>
+        <div className="wb-done-actions">
+          <button type="button" className="wb-btn wb-btn--light" onClick={onWrite}>Write back to {from}</button>
+          <button type="button" className="wb-done-later" onClick={onClose}>Back to my letters</button>
+        </div>
+      </div>
     </div>
   )
 }
@@ -263,8 +320,14 @@ export function LetterSheet({ art = 'flat', ...props }) {
   )
 }
 
-function LetterSheetBody({ item, replies, toName, fromName, profile = null, signature = null, decor = null, paper = null, look = null, partDate = null, returnDate = null, firsts = {}, showPostmark = false, onClose, onReply, preview = false }) {
+function LetterSheetBody({ item, replies, toName, fromName, profile = null, focusReply = false, signature = null, decor = null, paper = null, look = null, partDate = null, returnDate = null, firsts = {}, showPostmark = false, onClose, onReply, preview = false }) {
   const [text, setText] = useState('')
+  // "Write back" from the letter's ending: go straight to the reply box
+  useEffect(() => {
+    if (!focusReply) return undefined
+    const t = setTimeout(() => { const el = document.getElementById('wb-reply-input'); el?.scrollIntoView?.({ block: 'center' }); el?.focus?.({ preventScroll: true }) }, 350)
+    return () => clearTimeout(t)
+  }, [focusReply])
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [sent, setSent] = useState(0) // bumps on each reply sent, so the pelican flies off again
