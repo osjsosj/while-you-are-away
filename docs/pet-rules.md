@@ -56,6 +56,10 @@ advice, or words of its own put in their mouths. A misunderstanding is only name
   phone is already making. $9.99 at hand-over, the usual checkout. The sender's box then shows "What Emma wrote back",
   each reply under the letter it answered. With no return date, or once it has passed, the old "Write letters for Sam"
   offer stays.
+- 2026-11-29 · **The fox beside the replies** (sample 5, `src/components/FoxNews.jsx`, QA `scripts/qa/fox-news.mjs`). On
+  the sender's hand-over page, above Emma's replies: the fox's age from the calendar ("Still an egg… It hatches
+  December 16"), what it picked up from the latest letter answered, and what it keeps (the kit piece of each answered
+  letter). The egg is drawn; the fox's own picture comes with the art.
 
 ## Still open (asked of the owner)
 

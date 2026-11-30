@@ -5,8 +5,9 @@ import QRCode from 'qrcode'
 import { getDraft, saveDraft, flushDraft } from '../utils/storage'
 import { supabase, getUser } from '../utils/supabase'
 import { migrateDraftMedia, NeedSignInError } from '../utils/media'
-import { allItems } from '../utils/boxModel'
-import { formatLong } from '../utils/diary'
+import { allItems, recipientView } from '../utils/boxModel'
+import FoxNews from '../components/FoxNews'
+import { formatLong, localISODate } from '../utils/diary'
 import SignInModal from '../components/SignInModal'
 import FlowFrame from '../components/FlowFrame'
 import Constellation from '../components/Constellation'
@@ -35,10 +36,18 @@ export default function Export() {
   const [openedIds, setOpenedIds] = useState([])
 
   const labels = useMemo(() => Object.fromEntries(allItems(getDraft()).map((i) => [i.id, i.label])), [])
+  // every written letter as it will read once open, with the stickers from its words: what the fox's keepsakes come from
+  const letters = useMemo(() => recipientView(getDraft(), '9999-12-31').items, [])
 
   const loadExisting = useCallback(async () => {
     // local development only: /export?demo=live shows the handed-over page without an account or a server
-    if (isDemo()) { setLink(`${window.location.origin}/b/demo`); return setStage('live') }
+    if (isDemo()) {
+      setLink(`${window.location.origin}/b/demo`)
+      // two sample replies on the first written letters, so the page shows what comes back
+      const written = recipientView(getDraft(), '9999-12-31').items.slice(0, 2)
+      setReplies(written.map((it, i) => ({ item_id: it.id, body: i ? 'I still have the voicemail.' : 'I remember it like this: you kept apologizing to the wind.', created_at: new Date(Date.now() - i * 86400000).toISOString() })))
+      return setStage('live')
+    }
     if (!supabase) return setStage('ready')
     const user = await getUser()
     if (!user) return setStage('ready')
@@ -199,6 +208,7 @@ export default function Export() {
             <section className="wh-replies" aria-labelledby="wh-replies-title">
               <h2 id="wh-replies-title">From {toName}</h2>
               {openedIds.length > 0 && <div className="wh-sky"><Constellation ids={openedIds} /></div>}
+              <FoxNews partDate={draft.phase1?.startDate} returnDate={draft.phase1?.endDate} today={localISODate()} items={letters} replies={replies} toName={toName} />
               <p className="wh-note">{openedIds.length ? `${toName} has opened ${openedIds.length} ${openedIds.length === 1 ? 'letter' : 'letters'}. Each one is a star in their sky.` : 'Nothing opened yet.'}</p>
               {replies.length === 0 ? (
                 <p className="wh-empty">Their replies will appear here.</p>
